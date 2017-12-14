@@ -3,10 +3,10 @@
 
 import random
 def ricekrispies():
-    collection = []
-
+    
     # repeat for experimental accuracy or to check the consistency of the algorithm
     for trial in range(0,26):
+        collection = []
 
         # Collecting 11 Cards, numbered 1 to 10
         for x in range(11):           
@@ -18,8 +18,7 @@ def ricekrispies():
         for i in range(11):
             while collection[i]==0:
                 card = int(card)
-                collection[card] += 1        
-                              
+                collection[card] += 1                  
                 boxes += 1
                 zeroBoxes = collection[0]+1 # collection[0] is always 1
                 zero = zeroBoxes-1 # should always be 1
