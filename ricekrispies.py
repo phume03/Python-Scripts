@@ -1,8 +1,8 @@
-''' Simulation of searching for a secret prize in a box of Rice Crispies. How many randomly chosen boxes until I complete my collection?
+''' Simulation of searching for a secret prize in a box of Rice Krispies. How many randomly chosen boxes until I complete my collection?
  My objective is to COLLECT ALL THE CARDS'''
 
 import random
-def ricecrispies():
+def ricekrispies():
     collection = []
     trial = 1
 
@@ -29,4 +29,4 @@ def ricecrispies():
 	print collection[i],"",i," cards collected."    
 
  
-ricecrispies()
+ricekrispies()
