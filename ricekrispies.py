@@ -3,11 +3,17 @@
 
 import random
 def ricekrispies():
-    
-    # repeat for experimental accuracy or to check the consistency of the algorithm
-    for trial in range(0,26):
-        collection = []
+    sum = 0
+    trials = -1
+    trialMin = -1
+    trialMax = -1
+    max = 0
+    min = 1000
 
+    # repeat the experiment 25 times
+    for trial in range(1,26):
+        collection = []
+        
         # Collecting 11 Cards, numbered 1 to 10
         for x in range(11):           
             collection.append(0)
@@ -25,6 +31,23 @@ def ricekrispies():
                 card = random.randrange(11)
 
         finalBoxes = boxes - zero # not including the one box which gave us card 0
+        trials = trial
+
+        # Update experimental results
+        sum = sum + finalBoxes
+        if finalBoxes>max:
+          max=finalBoxes
+          trialMax = trial
+ 
+        if finalBoxes<min:
+          min = finalBoxes
+          trialMin = trial
+         
         print "On trial" ,trial,",the number of boxes required to complete the collection is" ,finalBoxes, "."
+
+    ave = sum/trials
+    print "\nAfter",trials,"trials the average number of boxes required to complete the collection was",ave,"boxes."
+    print "The trial with the fewest number of boxes was",trialMin, "with a total of",min,"."
+    print "The trial with the most number of boxes was",trialMax, "with a total of",max,"."
  
 ricekrispies()
