@@ -1,9 +1,73 @@
 ''' **** Ten Project Euler Solutions **** '''
 def naturalSum():
-  print "Natural Sum"
+    repeat = 1
+    while (repeat==1):
+        print "Multiple of 3 XOR 5 Sum"
+        N = raw_input("Please enter a positive natural number: ")
+        N = int(N) 
+        sum = 0
 
-def fibonaccci():
-  print "Fibonacci Sequence"
+        for V in range(N):
+            if (V%3 == 0 or V%5 == 0):
+                sum = sum + V
+
+        print "The sum of the natural numbers that are multiples of 3 or (XOR) 5 below",N,"is",sum,"."
+        repeat = raw_input("Try another number? Y/N")
+        if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+        elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+        else:
+           print "Unrecognized input. Returning to main menu"
+
+        print ""
+    main()
+
+
+def evenFibonacciSum():
+  repeat = 1
+  while (repeat == 1):
+      # Fibonacci starting with 1 & 2
+      print "Even Fibonacci Number Sum" 
+
+      n = raw_input("Please enter the fibonacci value upper-limit:")
+      n = int(n)
+      lastFibNum = 1
+      currentFibNum = 2
+      sequence = [lastFibNum]
+      evenSum = 0
+
+      if (lastFibNum%2 == 0):
+          evenSum = evenSum + lasFibNum
+
+      while (currentFibNum <= n ):
+          sequence.append(currentFibNum)
+          if (currentFibNum%2 == 0):
+              evenSum = evenSum + currentFibNum
+
+          nextFibNum = lastFibNum + currentFibNum
+          lastFibNum = currentFibNum
+          currentFibNum = nextFibNum
+
+      print "The fibonacci sequence is:",sequence
+      print "The sum of the even-valued terms, less than",n,"in the fibonacci sequence is",evenSum,"."
+
+      repeat = raw_input("Repeat the fibonacci problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
 
 def primeFactors():
   print "Prime Factors"
@@ -39,7 +103,7 @@ def solutions(n):
     naturalSum()
  
   elif (n==2):
-    fibonaccci()
+    evenFibonacciSum()
 
   elif (n==3):
     primeFactors()
@@ -68,7 +132,8 @@ def solutions(n):
   elif (n==11):
     sumOfDigitsFactorial()
 
-  elif (n==12):
+  else:
+    print "Unexpected exit!"
     quit()
 
 # -------------------------------------
@@ -92,9 +157,12 @@ def main():
     questions()
     sol = raw_input("\n\nWhich solution would you like to view?")
     sol = int(sol)
-    print "\n"
-    solutions(sol)
+
+    print sol
+    if (sol>0 and sol<12):
+        solutions(sol)
+    else:
+        print "Bye!"
+        quit()
 
 main()
-
-
