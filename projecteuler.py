@@ -6,7 +6,9 @@
     when not counting money or computing their probability of winning 
     a gamble... this could make numbers come alive for you!
 
-    Will you ever look at 22 the same again?
+    Will you ever look at 22 the same again? 
+
+    Improvements: The scripts can be cleaned up to make the code reusable. Especially as question 11 and 10 require the same sum of digits code. Making a single code block/function to solve this problem would reduce the size of the project euler file and the lines of code that the user has to read. SMART!
 '''
 def naturalSum():
     repeat = 1
