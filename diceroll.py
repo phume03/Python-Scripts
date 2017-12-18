@@ -1,4 +1,8 @@
-''' A simple algorithm to simulate the roll of a six (6) sided die, 600 times. '''
+
+''' 
+   @author: Phumelela Mdluli
+   @description: A simple algorithm to simulate the roll of a six (6) sided die, 600 times. 
+'''
 
 import random
 def dice():

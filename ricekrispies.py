@@ -1,3 +1,5 @@
+# @author: Phumelela Mdluli
+
 ''' Simulation of searching for a secret prize in a box of Rice Krispies. How many randomly chosen boxes until I complete my collection?
  My objective is to COLLECT ALL THE CARDS'''
 
