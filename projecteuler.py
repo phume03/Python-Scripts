@@ -1,9 +1,18 @@
-''' **** Ten Project Euler Solutions **** '''
+''' **** Ten Project Euler Solutions **** 
+    Play with this script to see some interesting number patterns. 
+    For example, we get the number 22 from the difference between 
+    the sum of squares and the square of the sum of the numbers 
+    from 1 to 3. If you ever wondered what people do with numbers 
+    when not counting money or computing their probability of winning 
+    a gamble... this could make numbers come alive for you!
+
+    Will you ever look at 22 the same again?
+'''
 def naturalSum():
     repeat = 1
     while (repeat==1):
         print "Multiple of 3 XOR 5 Sum"
-        N = raw_input("Please enter a positive natural number: ")
+        N = raw_input("Please enter a natural (positive integer) number: ")
         N = int(N) 
         sum = 0
 
@@ -69,32 +78,397 @@ def evenFibonacciSum():
   main()
 
 
-def primeFactors():
-  print "Prime Factors"
+def primeFactor():
+  repeat = 1
+
+  while (repeat==1):
+      print "Largest Prime Factor"
+      N = raw_input("Please enter a natural number (positive integer):")
+      N = int(N)
+      factors = []
+      primefactors = []
+
+      for X in range(1,N+1):
+          if (N%X == 0): # X is a factor
+              factors.append(X)
+              if (X==1 or X==2):
+                  primefactors.append(X)
+          
+              if (X>2 and X%2!=0):
+                  # X is odd, check if X is prime
+                  is_prime = 1
+
+                  for i in range(2,X): # can be optimized by cutting down the search halfway!!
+                     if (X%i==0): #X has a factor and is not prime
+                       is_prime = 0
+                       break
+
+                  if (is_prime):
+                      primefactors.append(X)
+
+
+      print "The prime factors of",N,"are:",primefactors
+      print "The factors of",N,"are:",factors
+      print "The largest prime factor of",N,"is",primefactors[len(primefactors)-1],"."
+
+      repeat = raw_input("Repeat the primefactor problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
+# General palindrome function
+def is_palindrome(C):
+  word = str(C)
+  size = len(word)
+  palindrome = 1
+  j = size
+
+  for i in range(size/2):
+      if (word[i]!=word[j-1]):
+          palindrome = 0
+          break
+
+      j = j-1
+  return palindrome
+
 
 def palindromeNumber():
-  print "Palindrome Number"
+  repeat = 1
+  
+  while (repeat==1):
+      print "Palindrome Number"
+      N_digit = raw_input("How many digits do you want the multipliers to have (e.g. a 2-digit number is 50)?")
+      N_digit = int(N_digit)
+      product = 0
+      limit = 10**N_digit
+      exit_loop = 0
+      palindrome_limit = (limit-1)*(limit-1)
+
+      print "If the largest product of two",N_digit,"-digit numbers is",palindrome_limit,"."
+      p_limit = raw_input("Please enter the palindrome limit (enter 0 to use the largest product)?")
+      p_limit = int(p_limit)
+      if (p_limit!=0):
+        palindrome_limit = p_limit
+
+      for A in range(limit-1,0,-1):
+          if (exit_loop):
+              break
+          for B in range(limit-1,0,-1):
+             if (exit_loop):
+                 break
+
+             product = A * B
+             if (is_palindrome(product) and product <= palindrome_limit):
+                 print product
+                 exit_loop = 1
+
+      print "The largest palindrome made from the product of two",N_digit,"-digit numbers less than",palindrome_limit,"is",product,".\n"
+
+      repeat = raw_input("Repeat the palindrome number problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
 
 def positiveDiv():
-  print "Even Divisibility"
+  repeat = 1
+  
+  while (repeat==1):
+      print "Even Divisibility"
+      N = 10
+      INT_ = 2520
+      print "The smallest positive number divisible by all the integers 1 to",N,"is",INT_,"."
+      N = raw_input("Please enter a number N to find the smallest natural number divisible by the integers from 1 to N:")
+      N = int(N)
+      found = 0
+      INT_ = 0
+      while (found == 0):
+          INT_ = INT_ + 1
+          for i in range(1,N+1):
+              if (INT_%i != 0):
+                found=0
+                break
+
+              if (i==N):
+                found = 1
+                break
+            
+      print "The smallest natural number divisible by the integers 1 to",N,"(without any remainder) is",INT_,"."
+
+      repeat = raw_input("Repeat the even divisibility problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
 
 def sumOfSquares():
-  print "Sum of Squares"
+  repeat = 1
+  
+  while (repeat==1):
+      print "Difference of Sums"
+      N = raw_input("Enter a number N to find the difference between the square of the sum and the sum of the squares, from 1 to N:")
+      N = int(N)
+      sum_of_squares = 0
+      square_of_sum = 0
+
+      for i in range(1,N+1):
+          square = int(i)**2
+          sum_of_squares = sum_of_squares + square
+          square_of_sum = square_of_sum + int(i)
+
+      square_of_sum = square_of_sum**2
+      square_difference = square_of_sum - sum_of_squares
+
+      print "For the first",N,"natural numbers, the sum of the squares is",sum_of_squares,", the square of the sum is",square_of_sum,", and the difference is",square_difference,"."
+
+      repeat = raw_input("Repeat the sum of squares problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
 
 def nthPrime():
-  print "Nth Prime"
+  repeat = 1
+  
+  while (repeat==1):
+      print "Nth Prime"
+      N = raw_input("Please enter a number N to find the N-th prime (primes not including 1):")
+      N = int(N)
+      primes = [2]
+      X = primes[len(primes)-1] + 1
 
-def pythagoreanTriple():
-  print "Pythagorean Triple" 
+      while (len(primes)!=N):
+          if (X%2!=0 and X>2): # X is odd
+              is_prime = 1
+
+              for i in range(2,X):
+                  if (X%i==0): #X has a factor and is not prime
+                      is_prime = 0
+                      break
+
+              if (is_prime):
+                  primes.append(X)
+
+          X = X + 1
+
+      print "Primes:",primes 
+      print "The",N,"st/nd/rd/th prime is",primes[N-1],"."
+      
+      repeat = raw_input("Repeat the n-th prime problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
+
+def pythagoreanTriplet():
+  # NB: numbers above 1000 take longer to compute
+  repeat = 1
+  pt_sum = 1000
+  while (repeat==1):
+      product = 0
+      exists = 0
+      print "Pythagorean Triplet (PT): is a set of three natural numbers a,b,c such that a^2 + b^2 = c^2. There might exist a PT such that a + b + c =",pt_sum,"." 
+      for a in range(1,pt_sum-2):
+          for b in range(a+1,pt_sum-1):
+              for c in range(b+1,pt_sum):
+                  if ((a<b and b<c) and ((a+b+c) == pt_sum) and ((a**2 + b**2) == c**2)):
+                      product = a*b*c
+                      print "A:",a,", B:",b,", C:",c
+                      print "ABC:",product
+                      exists = 1
+
+      if (exists == 0):
+          print "A solution does not exists for a + b + c =",pt_sum,"."
+      repeat = raw_input("Repeat the pythagorean triplet problem with a different sum? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+          pt_sum = raw_input("Please enter a new sum:")
+          pt_sum = int(pt_sum)
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
 
 def longestChain():
-  print "Longest Chain"
+  repeat = 1
+  
+  while (repeat==1):
+      print "Longest Chain"
+      limit = raw_input("Please enter a limit (enter 0 to use 1million):")
+      limit = int(limit)
 
-def sumOfDigitsSquare():
-  print "Sum of Square Digits"
+      if (limit ==0):
+          limit = 1000000
+
+      longest = 0
+      start_num = 0
+      x_chain = []
+
+      for x in range(1,limit):
+          N = x
+          chain = [N]
+          value = chain[len(chain)-1]
+
+          while (value!=1):
+
+              if (value%2 == 0): # last num is even
+                  new_value = value/2
+                  chain.append(new_value)  
+              else: # last num is odd
+                  new_value = (3*value) + 1
+                  chain.append(new_value)
+
+              value = chain[len(chain)-1]
+
+          if (len(chain)>longest):
+             longest = len(chain)
+             start_num = x
+             x_chain = chain
+             
+      
+      print "The longest chain under",limit,"occurs when the starting number is",start_num,"and is of size",longest,"."
+      print "Chain:",x_chain
+
+      repeat = raw_input("Repeat the longest chain problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
+
+def sumOfDigits():
+  repeat = 1
+  
+  while (repeat==1):
+      print "Sum of Digits"
+      exponent = raw_input("Please enter an exponent of 2 (enter 0 to use 1000):")
+      exponent = int(exponent)
+
+      if (exponent == 0):
+         exponent = 1000
+
+      power = 2**exponent
+      str_power = str(power)
+      sum_of_digits = 0
+
+      for i in range(len(str_power)):
+         digit_at_i = int(str_power[i])
+         sum_of_digits = sum_of_digits + digit_at_i
+
+      print "2^",exponent,"=",power,". The sum of the digits of",power,"is",sum_of_digits,"."
+      repeat = raw_input("Repeat the sum of square digits problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
+
 
 def sumOfDigitsFactorial():
-  print "Sum of Factorial Digits"
+  repeat = 1
+  
+  while (repeat==1):
+      print "Sum of Factorial Digits"
+      N = raw_input("Please enter a natural number (enter 0 to use 100):")
+      N = int(N)
+
+      if (N == 0):
+         N = 100
+
+      factorial = 1
+
+      for x in range(N,0,-1):
+        factorial = factorial * x
+ 
+      str_factorial = str(factorial)
+      sum_of_digits = 0
+
+      for i in range(len(str_factorial)):
+         digit_at_i = int(str_factorial[i])
+         sum_of_digits = sum_of_digits + digit_at_i
+
+      print N,"!=",factorial,". The sum of the digits of",factorial,"is",sum_of_digits,"."
+
+      repeat = raw_input("Repeat the sum of factorial digits problem? Y/N")
+
+      if (repeat=="Y" or repeat == "y"):
+          repeat = 1
+
+      elif (repeat=="N" or repeat == "n"):
+          repeat = 0
+
+      else:
+          print "Unrecognized input. Returning to main menu"
+
+      print ""
+  main()
 
 
 def solutions(n):
@@ -106,7 +480,7 @@ def solutions(n):
     evenFibonacciSum()
 
   elif (n==3):
-    primeFactors()
+    primeFactor()
  
   elif (n==4):
     palindromeNumber() 
@@ -121,13 +495,13 @@ def solutions(n):
     nthPrime()
 
   elif (n==8):
-    pythagoreanTriple()
+    pythagoreanTriplet()
  
   elif (n==9):
     longestChain()
   
   elif (n==10):
-    sumOfDigitsSquare()
+    sumOfDigits()
 
   elif (n==11):
     sumOfDigitsFactorial()
@@ -158,7 +532,6 @@ def main():
     sol = raw_input("\n\nWhich solution would you like to view?")
     sol = int(sol)
 
-    print sol
     if (sol>0 and sol<12):
         solutions(sol)
     else:
