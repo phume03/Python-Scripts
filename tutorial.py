@@ -1,10 +1,11 @@
 #! /usr/bin/env python
 # @author: Phumelela Mdluli
+# @name: Python Tutorial
+# @description: these were meant to be my personal notes from taking a python tutorial, however in an effort to participate in the developer community a tutorial was born.
+# @improvements: introduce a GUI to make it easier for absolute beginners.
+# @license:
 
-''' Python Tutorial: these were meant to be my personal notes from taking a python tutorial, however in an effort to participate in the developer community a tutorial was born.
 
-    Improvements: introduce a GUI to make it easier for absolute beginners.
-'''
 def quitFunc():
 	print "Done"
 	spaceFunc()

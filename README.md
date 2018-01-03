@@ -8,4 +8,6 @@
 
 * python tutorial - created before all the other scripts, should help users to learn python from scratch.<br>
 
+* sorting algorithms - various sorting algorithms implemented in python.<br>
+
 <em>Scripts work with python2.7. The scripts need to be updated for python3 and above. Most scripts can be run on any linux machine without installing any extras.</em>

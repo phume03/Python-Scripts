@@ -1,16 +1,8 @@
-''' 
-    @Programmer: Phumelela Mdluli
-    @File: Ten Project Euler Solutions
-    @Description: Play with this script to see some interesting number 
-    patterns. For example, we get the number 22 from the difference between 
-    the sum of squares and the square of the sum of the numbers from 1 to 3. 
-    If you ever wondered what people do with numbers when not counting money 
-    or computing their probability of winning a gamble... this could make 
-    numbers come alive for you!
+#! /usr/bin/env python
+# @Programmer: Phumelela Mdluli
+# @File: Ten Project Euler Solutions
+# @Description: Play with this script to see some interesting number patterns. For example, we get the number 22 from the difference between the sum of squares and the square of the sum of the numbers from 1 to 3. If you ever wondered what people do with numbers when not counting money or computing their probability of winning a gamble... this could make numbers come alive for you! Will you ever look at 22 the same again? 
 
-    Will you ever look at 22 the same again? 
-
-'''
 
 # @input: integer
 # @output: integer

@@ -1,7 +1,8 @@
+#! /usr/bin/env python
 # @author: Phumelela Mdluli
-
-''' Simulation of searching for a secret prize in a box of Rice Krispies. How many randomly chosen boxes until I complete my collection?
- My objective is to COLLECT ALL THE CARDS'''
+# @name: Rice Krispies
+# @description: The name is changed from the famous soggies problem, with General Mills. It is not a rehash, just has the name changed. Simulation of searching for a secret prize in a box of Rice Krispies. How many randomly chosen boxes until I complete my collection? My objective is to COLLECT ALL THE CARDS.
+# @license:
 
 import random
 def ricekrispies():
