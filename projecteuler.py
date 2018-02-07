@@ -2,7 +2,7 @@
 # @Programmer: Phumelela Mdluli
 # @File: Ten Project Euler Solutions
 # @Description: Play with this script to see some interesting number patterns. For example, we get the number 22 from the difference between the sum of squares and the square of the sum of the numbers from 1 to 3. If you ever wondered what people do with numbers when not counting money or computing their probability of winning a gamble... this could make numbers come alive for you! Will you ever look at 22 the same again? 
-
+import array as arr
 
 # @input: integer
 # @output: integer
@@ -76,7 +76,43 @@ def pythagoreanTriplet(pt_sum):
 
   return pt_array
 
- 
+
+# @input: integers
+# @output: integer array
+def multiples(X,LIMIT):
+  X=int(X)
+  LIMIT=int(LIMIT)
+  Multiples=arr.array('i',[])
+
+  for num in range(X,LIMIT+1):
+    REMAINDER=num%X
+    if (REMAINDER==0):
+      Multiples.append(num)
+
+  return Multiples
+
+
+# @input: integer array
+# @output: integer array
+def commonValues(A,B):
+  C=arr.array('i',[])
+  for i in range(0,len(B)):
+    if (A.__contains__(B[i])):
+      C.append(B[i])
+
+  return C
+
+
+# @input: integer array
+# @output: integer
+def integerArraySum(A):
+  sum=0
+  for i in range(0,len(A)):
+    sum=sum+A[i] 
+
+  return sum
+
+
 # @input: integer
 # @output: integer
 def repeatPrompt(D):
@@ -406,6 +442,30 @@ def sumOfDigitsFactorial():
   main()
 
 
+def sumOfMultiples():
+  repeat=1
+  while (repeat==1):
+    print "Sum of multiples of X AND Y"
+    x=raw_input("Please enter an integer X: ")
+    x=int(x)
+    y=raw_input("Please enter an integer Y: ")
+    y=int(y)
+    l=raw_input("Please enter an upper limit for the multiple search: ")
+    l=int(l)
+
+    XMultiples=multiples(x,l)
+    YMultiples=multiples(y,l)
+    
+    XYMultiples=commonValues(XMultiples,YMultiples)
+    MultipleSum=integerArraySum(XYMultiples)
+
+    print "The sum of the multiples of",x,"AND",y,"is",MultipleSum,"."
+
+    repeat=repeatPrompt(repeat)
+
+  main()
+
+
 def solutions(n):
   print " *** Project Euler Solution *** "
   if (n==1):
@@ -441,6 +501,9 @@ def solutions(n):
   elif (n==11):
     sumOfDigitsFactorial()
 
+  elif (n==12):
+    sumOfMultiples()
+
   else:
     print "Unexpected exit!"
     quit()
@@ -459,7 +522,8 @@ def questions():
     print "\n9) The following iterative sequence is defined for the set of positive integers: n-> n/2 (n is even) n-> 3n + 1 (n is odd). Using the rule above and starting with 13, we generate the following sequence: 13 -> 40 -> 20 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1. Which starting number, under one million, produces the longest chain?"
     print "\n10) 2^15 = 32768 and the sum of its digits is 3 + 2 + 7 + 6 + 8 = 26. What is the sum of the digits of the number 2^1000?"
     print "\n11) n! means n * (n-1) * ... * 3 * 2 * 1. For example, 10! = 10 * 9 * ... * 3 * 2 * 1 = 3 628 800, and the sum of the digits in the number 10! is 3 + 6 + 2 + 8 + 8 + 0 + 0 = 27. Find the sum of the digits in the number 100!"
-    print "\n12) EXIT!"
+    print "\n12) Given two integers, X and Y, find the sum of the multiples. e.g. given 15 and 35, the multiples are (15, 30, 45, 60, and 90) and (35, and 70). Thus, the sum of the multiples of 15 AND 35 is 0."
+    print "\n13) EXIT!"
 
 
 def main():
@@ -467,7 +531,7 @@ def main():
     sol = raw_input("\n\nWhich solution would you like to view?")
     sol = int(sol)
 
-    if (sol>0 and sol<12):
+    if (sol>0 and sol<13):
         solutions(sol)
     else:
         print "Bye!"
