@@ -10,4 +10,38 @@
 
 * sorting algorithms - various sorting algorithms implemented in python.<br>
 
+* excel refine - my brain child from college. A file to automate some common excel tasks.<br>
+
+
+#ExcelRefine
+This is a simple python program to automate performing some edits made on an excel file. I wrote the code so that you do not have to. Contributions and user feedback are welcome!<br>
+
+## Useful Notes
+[Official Python Documentation] (https://www.python.org/doc/), here you will find useful resources for using python, including an introduction to OOP python.<br>
+[Python Package Index] (https://pypi.python.org/pypi), here you will find an array of packages to use with your projects. xlwt and xlrd packages can be downloaded from here.<br>
+[OS Module] (https://docs.python.org/2/library/os.path.html), follow this link to learn more about the OS module.<br>
+
+Some of the dependent modules have been provided in the directory *'/dependencies'*. However, I suggest that you follow the **python package index** above to find the documentation for the modules, and updated versions of the modules. The *'test files'* provided were randomly generated, please do not expect them to be accurate e.g. if Jane is listed as a male.  Generate your own *'test files'* or simply use the file you actually need to edit.<br>
+
+## Install
+These are linux/unix install instructions.
+
+###Python
+<em>sudo apt-get install python3</em>
+
+### Pip
+<em>sudo apt-get install pip</em>
+
+### Python Package Dependencies
+#### XLRD (required)
+Library for developers to extract data from Microsoft Excel (tm) spreadsheet files.
+<em>sudo pip install xlrd</em>
+#### XWLT (required)
+This library allows you to create spreadsheet files compatible with MS Excel 97/2000/XP/2003 XLS files.
+<em>sudo pip install xlwt</em>
+
+### ExcelRefine Package (required)
+Use the command below to clone the git repo to a local folder. You can also download the zip file and install the required packages manually.
+<em>sudo git clone:git@github.com:mdlulipb/ExcelRefine.git</em>
+
 <em>Scripts work with python2.7. The scripts need to be updated for python3 and above. Most scripts can be run on any linux machine without installing any extras.</em>
