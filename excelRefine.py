@@ -4,11 +4,10 @@ import xlrd
 def excelRefine():
     #This section introduces the program.
     #-----------------------------------------------------------------------------------------------------------------------
-    introduction =              "Excel Data Filter 1.0.0 (c) May 2013\n"
+    introduction =              "Excel Data Filter 1.0.1 (c) May 2013\n"
     introduction = introduction+"------------------------------------\n"
     introduction = introduction+""
-    introduction = introduction+"Authors: Henrish Maluleka\n"
-    introduction = introduction+"         Phumelela Mdluli\n"
+    introduction = introduction+"Authors: Phumelela Mdluli\n"
     print introduction
 
     #This section reads from the excel file. It is faster to read the document once and access the information from memory.
