@@ -2,39 +2,9 @@ import xlwt
 import xlrd
 
 def excelRefine():
-    #This section introduces the program.
-    #-----------------------------------------------------------------------------------------------------------------------
-    introduction =              "Excel Data Filter 1.0.1 (c) May 2013\n"
-    introduction = introduction+"------------------------------------\n"
-    introduction = introduction+""
-    introduction = introduction+"Authors: Phumelela Mdluli\n"
-    print introduction
-
-    #This section reads from the excel file. It is faster to read the document once and access the information from memory.
-    #----------------------------------------------------------------------------------------------------------------------
-    #First we have to read the file from source, and store everything to memory for faster access.
-    end = False
-    while end == False:
-        #directory = raw_input("Please enter the file directory (e.g. C:\directory\): ")
-        directory = "c:\python26\\"  
-        #fileName0 = raw_input("Please enter the name of the excel Spreadsheet you would like to read from: ")
-        fileName0 = "student information"
+    introduction() # This section introduces the program.
+    fileread() # This function reads from the excel file. It is faster to read the document once and access the information from memory.
     
-        directory = directory+fileName0
-    
-        try:
-            fileName1 = directory + ".xlsx"     #to handle office 2007 (ext: .xlsx)
-            excelBook = xlrd.open_workbook(fileName1, "rb")
-            end = True
-        except:
-            try:
-                fileName2 = directory + ".xls" #to handle office 2003 or earlier (ext: .xls)
-                excelBook = xlrd.open_workbook(fileName2, "rb")
-                end = True
-            except:
-                print "Could not find the requested file, please try again. "
-                end = False
-
     #Given any document, we first have to know which sheet to read from.
     print "\nFile Read. Select the next option: "
     sheetFound = False
@@ -150,6 +120,48 @@ def excelRefine():
         counter +=1
     
     #Next we have to prompt the user for the information which they to filter from the old excel sheet.
+
+
+
+def introduction():
+    #---- Introduces the program ----
+    introduction = "Excel Data Filter 1.0.1 (c) May 2013\n"
+    introduction = introduction+"------------------------------------\n"
+    introduction = introduction+""
+    introduction = introduction+"Authors: Phumelela Mdluli"
+    print introduction
+
+
+def fileread():
+  # -----------------------------------------------------
+  end = False
+  while end == False:
+    directory = raw_input("Please enter the complete file directory? ")
+    # Windows preset; directory = "c:\python26\\"  
+    fileName0 = raw_input("Please enter the name of the spreadsheet file that you would like to read from: ")
+    # Test file for production; fileName0 = "student information"    
+    directory = directory+fileName0
+    
+    try:
+      fileName1 = directory+".xlsx"     #to handle office 2007 (ext: .xlsx)
+      excelBook = xlrd.open_workbook(fileName1, "rb")
+      end = True
+    except:
+       try:
+         fileName2 = directory + ".xls" #to handle office 2003 or earlier (ext: .xls)
+         excelBook = xlrd.open_workbook(fileName2, "rb")
+         end = True
+       except:
+         print "Could not find the requested file. Would you like to try again?"
+         response = raw_input("(Y/n)")
+         if (response == "Y" or response == "y"): 
+           end = False
+         else:
+           end = True
+
+
+
+
 
 #-----Reserve-Code--------------------------------------------------------->>
 """
