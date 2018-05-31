@@ -15,10 +15,10 @@ def excelrefine():
     print "Error: failed to read file."
     return 0
 
-  print "\nFile Read. Select the next option: "
+  print "\nSpreadsheet file read. Finding a spreadsheet to read."
   sheet = sheetread() # Given any document, we first have to know which sheet to read from.
   if (1 != sheet):
-    print "Error: failed to read sheet."
+    print "Error: failed to read sheet(s)."
     return 0
 
   excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'count':0,'headingsFound':False,'cellContent':[],'output':""}
@@ -102,13 +102,13 @@ def fileread():
 
 
 def sheetread():
-  # ---- Reads an excel sheet ----
+  # ---- Reads the excel book to expose sheets ----
   global excelSheet, excelBook, fileName
   sheetFound = False
   while (sheetFound == False):     
     print "----------------------------------"
-    print "(1)  Show sheet names. "
-    print "(2)  Enter sheet name: "
+    print "(1)  Show sheet name(s). "
+    print "(2)  Select sheet: "
     response = raw_input("----------------------------------\n")
     response = int(response)
 
@@ -119,23 +119,24 @@ def sheetread():
       for sheet_name in excelBook.sheet_names():
         print "(",count,")",sheet_name
         count += 1
-
-        print "----------------------------------"
-        sheetIndex = raw_input("Which sheet would you like to access: ")
-        sheetIndex = int(sheetIndex)
-        sheetIndex -= 1
-        excelSheet = excelBook.sheet_by_index(sheetIndex)
+      print "----------------------------------"
+      sheetFound = False
+    elif (response == 2):
+      sheetRef = raw_input("Enter the sheet by name or numeric-index: ")
+      if (sheetRef.isdigit()):
+        sheetRef = int(sheetRef)
+        excelSheet = excelBook.sheet_by_index(sheetRef)
         sheetFound = True
-    else:
-      if (response == 2):
-        print "----------------------------------"
-        sheetName = raw_input("Sheet Name: ")
-        excelSheet = excelBook.sheet_by_name(sheetName)
+      elif (sheetRef.isalpha()):
+        excelSheet = excelBook.sheet_by_name(sheetRef)
         sheetFound = True
       else:
         print "----------------------------------"
         print "Input not recognize, please try again. "
-        sheetFound = False
+        sheetFound = False        
+    else:
+      sheetFound = True
+      return 0
 
   return 1
 
