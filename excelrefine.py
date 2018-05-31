@@ -2,9 +2,8 @@ import xlwt
 import xlrd
 
 def excelrefine():
-  fileName = ""
-  excelBook = ""
-  excelSheet = ""
+  global fileName, excelBook, excelSheet, excelSheetInformation
+
   intro = introduction() # This section introduces the program.
   if (1 != intro):
     print "Error: failed to startup."
@@ -21,6 +20,7 @@ def excelrefine():
     print "Error: failed to read sheet(s)."
     return 0
 
+  print "\nSheet read. Processing spreadsheet data."
   excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'count':0,'headingsFound':False,'cellContent':[],'output':""}
   data = sheetdata() # NB: count is the row # of the row with the column headings.
   if (1 != data):
@@ -28,8 +28,8 @@ def excelrefine():
     return 0
   
 
-  # exit(1)
-            
+  exit(1)
+  """    
     #Next we want to enter the column headings to filter
     
     #print Current
@@ -57,7 +57,7 @@ def excelrefine():
         counter +=1
     
     #Next we have to prompt the user for the information which they to filter from the old excel sheet.
-
+"""
 
 def introduction():
   # ---- Introduces the program ----
@@ -125,6 +125,7 @@ def sheetread():
       sheetRef = raw_input("Enter the sheet by name or numeric-index: ")
       if (sheetRef.isdigit()):
         sheetRef = int(sheetRef)
+        sheetRef -= 1
         excelSheet = excelBook.sheet_by_index(sheetRef)
         sheetFound = True
       elif (sheetRef.isalpha()):
