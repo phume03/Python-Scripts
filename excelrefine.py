@@ -29,35 +29,7 @@ def excelrefine():
   
 
   exit(1)
-  """    
-    #Next we want to enter the column headings to filter
-    
-    #print Current
-
-    #Now that we have the excel document that we need. We must ask for the student names from the user.
-    numStudents = raw_input("How many students do you need information for? ")
-    numStudents = int(numStudents)
-
-    #Next we must create an array in which to store the student names.
-    #Then prompt the user for the student id because it is impossible to make a mistake with this piece of information.
-    counter = 0
-    names = []
-    IDs = [] 
-    print "\nPlease append the student information first."
-    print "--------------------------------------------"
-    while counter != numStudents:
-        print "\nPlease enter the student id number of student ", counter+1,": "
-        #Counter is useful for the user to make sure they are not inputing the wrong information at any given time.
-        studentID = raw_input()
-        studentName = raw_input("Please enter the student's first name: ")
-        #Store information
-        names.append(studentName)
-        IDs.append(studentID)
-        
-        counter +=1
-    
-    #Next we have to prompt the user for the information which they to filter from the old excel sheet.
-"""
+  
 
 def introduction():
   # ---- Introduces the program ----
@@ -144,19 +116,17 @@ def sheetread():
 
 def sheetdata():
   global excelSheet, excelSheetInformation
-  
+
   row = excelSheetInformation['rowRange']
   col = excelSheetInformation['colRange']
   count = excelSheetInformation['count'] 
   headings = excelSheetInformation['headingsFound']
   cellContent = excelSheetInformation['cellContent']
   output = excelSheetInformation['output']
-
-  # ---- Prompts the user for info to extract from the excel file ----
-  #First we have to identify the row with the column headings.
+  
+  #Identify the row with the table headings
   print "Which row contains the column headings? "  
-  while ( headings == False & count <= row ):
-        
+  while ( headings == False and count < row ):
     print "----------------------------------------------------------------------------------------------"
     cellContent = excelSheet.row_values(count,start_colx=0, end_colx=col)
     for x in range (len(cellContent)):        
@@ -179,8 +149,7 @@ def sheetdata():
       else:
         print "Unrecognized input"
         headingsFound = False
-    
-  #NB: count is the row # of the row with the column headings.
+  
   excelSheetInformation['rowRange'] = row
   excelSheetInformation['colRange'] = col
   excelSheetInformation['count'] = count
@@ -191,25 +160,55 @@ def sheetdata():
 
 
 excelrefine()
-#-----Reserve-Code--------------------------------------------------------->>
+# -------------------------------------------------------------------------->>
+"""    
+  #Next we want to enter the column headings to filter
+  
+  #print Current
+
+  #Now that we have the excel document that we need. We must ask for the student names from the user.
+  numStudents = raw_input("How many students do you need information for? ")
+  numStudents = int(numStudents)
+
+  #Next we must create an array in which to store the student names.
+  #Then prompt the user for the student id because it is impossible to make a mistake with this piece of information.
+  counter = 0
+  names = []
+  IDs = [] 
+  print "\nPlease append the student information first."
+  print "--------------------------------------------"
+  while counter != numStudents:
+      print "\nPlease enter the student id number of student ", counter+1,": "
+      #Counter is useful for the user to make sure they are not inputing the wrong information at any given time.
+      studentID = raw_input()
+      studentName = raw_input("Please enter the student's first name: ")
+      #Store information
+      names.append(studentName)
+      IDs.append(studentID)
+      
+      counter +=1
+  
+  #Next we have to prompt the user for the information which they to filter from the old excel sheet.
 """
---Module code-----
-xlrd.open_workbook        Returns a workbook to edit.
 
---Workbook code---
-book.nsheets              Returns the number of sheets in a workbook.
-book.sheet_names()        Returns the names of the sheets in the workbook.
-book.sheet_by_index(0)    Returns a sheet onject.
+# -----Reserve-Code--------------------------------------------------------->>
+"""
+  --Module code-----
+  xlrd.open_workbook        Returns a workbook to edit.
+
+  --Workbook code---
+  book.nsheets              Returns the number of sheets in a workbook.
+  book.sheet_names()        Returns the names of the sheets in the workbook.
+  book.sheet_by_index(0)    Returns a sheet onject.
 
 
---Sheet code-----
-sheet.name                          Returns the name of the sheet.
-sheet.nrows                         Returns the number of rows.
-sheet.ncols                         Returns the number of columns.
-sheet.cell(row_index, col_index)    Returns the cell object referenced.
+  --Sheet code-----
+  sheet.name                          Returns the name of the sheet.
+  sheet.nrows                         Returns the number of rows.
+  sheet.ncols                         Returns the number of columns.
+  sheet.cell(row_index, col_index)    Returns the cell object referenced.
 
---Cell code------
-cell.value                          Returns the contents of the referenced cell. 
-cell.colname(col_index)
-
+  --Cell code------
+  cell.value                          Returns the contents of the referenced cell. 
+  cell.colname(col_index)
 """
