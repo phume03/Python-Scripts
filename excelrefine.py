@@ -32,6 +32,7 @@ def excelrefine():
     print "Error: failed to read data."
     return 0
 
+  print "Headings found. Preparing to edit the data."
   DoNothing=False
   while (DoNothing == False):
     print "\nHow would you like to process each column?"
@@ -221,7 +222,8 @@ def savefile():
   --Cell code------
   cell.value                          Returns the contents of the referenced cell. 
   cell.colname(col_index)
-"""  return 1
+"""  
+  return 1
 
 
 def changeToUpperCase(col):
@@ -295,8 +297,6 @@ def sum():
   # determine if a column should be all caps, all lowercase, or first letter caps
   # 
   # 
-excelrefine()
-# -------------------------------------------------------------------------->>
 """    
   #Next we want to enter the column headings to filter
   
@@ -324,3 +324,4 @@ excelrefine()
       
       counter +=1
 """
+excelrefine()
