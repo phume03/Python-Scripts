@@ -3,6 +3,8 @@ import xlrd
 """
 @author: Phumelela Mdluli
 @description: a simple file to refine excel data. It is advisable that you open up your file and review its contents before you run it through this script.
+@version: x.x
+@license: GPL v2.0
 """
 def excelrefine():
   global fileName, excelBook, excelSheet, excelSheetInformation
@@ -24,15 +26,53 @@ def excelrefine():
     return 0
 
   print "\nSheet read. Processing spreadsheet data."
-  excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'count':0,'headingsFound':False,'cellContent':[],'output':""}
-  data = sheetdata() # NB: count is the row # of the row with the column headings.
+  excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'heading':{'rownum':0,'content':" "}}
+  data = sheetdata()
   if (1 != data):
     print "Error: failed to read data."
     return 0
-  
 
-  exit(1)
-  
+  DoNothing=False
+  while (DoNothing == False):
+    print "\nHow would you like to process each column?"
+    print excelSheetInformation['heading']['content']
+    print "\n0) Do nothing! \n1) Change to Upper Case \n2) Change to Lower Case \n3) Change all words to proper noun case \n4) Change first word to proper noun case\n5) Check that the contents are words only \n6) Check that the contents are numbers only \n7) Check that the contents are alphanumeric \n8) Process column statistics"   
+    response = raw_input("")
+    response = int(response)
+    column = raw_input("Please enter the column reference of the COLUMN to edit?")
+    column = int(column)
+    if (response == 0):
+      exit(0)
+    elif (response == 1):
+      changeToUpperCase(column)
+    elif (response == 2):  
+      changeToLowerCase(column)
+    elif (response == 3):
+      changeToProperNounCase(column)
+    elif (response == 4): 
+      changeToSentenceCase(column)
+    elif (response == 5):
+      processWords(column)
+    elif (response == 6):
+      processNumbers(column)  
+    elif (response == 7):
+      processAlphaNumeric(column)
+    elif (response == 8):
+      processColumnStats(column)
+    else:
+      print "Error: unexpected input!"
+      DoNothing=True
+
+    print "Column",column,"edited."
+
+  print "Done editing document. Saving the changes to file."
+  complete = savefile()
+  if (1 != complete):
+    print "Error: failed to write data."
+    return 0
+
+  print "Changes written to file. Exiting the script."
+  return 1
 
 def introduction():
   # ---- Introduces the program ----
@@ -53,7 +93,7 @@ def fileread():
     # Windows preset; directory = "c:\python26\\"  
     fileName0 = raw_input("Please enter the name of the spreadsheet file that you would like to read from: ")
     # Test file for production; fileName0 = "student information"    
-    directoryo = directory+fileName0
+    directory = directory+fileName0
     
     try:
       fileName = directory+".xlsx"     #to handle office 2007 (ext: .xlsx)
@@ -119,14 +159,134 @@ def sheetread():
 
 def sheetdata():
   global excelSheet, excelSheetInformation
-
   row = excelSheetInformation['rowRange']
   col = excelSheetInformation['colRange']
-  count = excelSheetInformation['count'] 
-  headings = excelSheetInformation['headingsFound']
-  cellContent = excelSheetInformation['cellContent']
-  output = excelSheetInformation['output']
+  count = 0
+  headingsFound = False
+  output = ""
+
+  #Identify the row with the table headings
+  print "Which row contains the column headings? "  
+  while ( headingsFound == False and count < row ):
+    output = ""
+    print "----------------------------------------------------------------------------------------------"
+    for col_index in range (0,col):        
+      value = excelSheet.row_values(count,start_colx=col_index,end_colx=col_index+1)
+      if (value == " "):
+        output = output + " | "
+      else:
+        output = output + "(" + str(col_index) + ") " + str(value[0])
+
+      if (col_index!=col-1):
+        output = output + " | "
   
+    print output
+    print "----------------------------------------------------------------------------------------------"    
+    response = raw_input("Enter (c) if these are the correct headings. Enter (n) to inspect the next rows. Or enter (x) or Ctrl+c to halt the program." )
+    if ( response == "n" or response == "N"):
+      headingsFound = False
+      count += 1
+    elif (response == "c" or response == "C"):
+        headingsFound = True
+    elif (response == "x" or response == "X"):
+      return 0
+    else:
+      print "Unrecognized input"
+      headingsFound = False
+  
+  excelSheetInformation['rowRange'] = row
+  excelSheetInformation['colRange'] = col
+  excelSheetInformation['heading']['rownum'] = count
+  excelSheetInformation['heading']['content'] = output
+  return 1
+  
+
+def savefile():
+  global fileName, excelBook, excelSheet, excelSheetInformation
+  """
+  # ---- Reserve-Code ---->>
+  --Module code-----
+  xlrd.open_workbook        Returns a workbook to edit.
+
+  --Workbook code---
+  book.nsheets              Returns the number of sheets in a workbook.
+  book.sheet_names()        Returns the names of the sheets in the workbook.
+  book.sheet_by_index(0)    Returns a sheet onject.
+
+  --Sheet code-----
+  sheet.name                          Returns the name of the sheet.
+  sheet.nrows                         Returns the number of rows.
+  sheet.ncols                         Returns the number of columns.
+  sheet.cell(row_index, col_index)    Returns the cell object referenced.
+  --Cell code------
+  cell.value                          Returns the contents of the referenced cell. 
+  cell.colname(col_index)
+"""  return 1
+
+
+def changeToUpperCase(col):
+  # .upper()
+  return 1
+
+
+def changeToLowerCase(col):
+  # .lower()
+  return 1
+
+
+def changeToProperNounCase(col):
+
+  return 1
+
+
+def changeToSentenceCase(col):
+
+  return 1
+
+
+def processWords(col):
+
+  return 1
+
+
+def processNumbers(col):
+
+  return 1
+
+
+def processAlphaNumeric(col):
+
+  return 1
+
+
+def processColumnStats(col):
+
+  return 1
+
+
+def min():
+
+  return 1
+
+ 
+def max():
+
+  return 1
+
+
+def mode():
+
+  return 1
+
+
+def average():
+
+  return 1
+
+
+def sum():
+
+  return 1
 
   # *** What I need this program to do... ***
   # i got raw excel data, i need this to format it enmas... similar to what a web form would do      
@@ -135,41 +295,6 @@ def sheetdata():
   # determine if a column should be all caps, all lowercase, or first letter caps
   # 
   # 
-  #Identify the row with the table headings
-  print "Which row contains the column headings? "  
-  while ( headings == False and count < row ):
-    print "----------------------------------------------------------------------------------------------"
-    cellContent = excelSheet.row_values(count,start_colx=0, end_colx=col)
-    for x in range (en(cellContent)):        
-      cellContent[x] = str(cellContent[x])
-      if (cellContent[x] == " "):
-        output += "   "
-      else:
-        output += cellContent[x]
-        output += str("  |  ")   
-        
-    print "Headings: ", output
-    print "----------------------------------------------------------------------------------------------"    
-    response = raw_input("Enter (c) if these are the correct headings. Otherwise, enter (n) to inspect the next rows... " )
-    if ( response == "n"):
-      headingsFound = False
-      count += 1
-    else:
-      if (response == "c"):
-        headingsFound = True
-      else:
-        print "Unrecognized input"
-        headingsFound = False
-  
-  excelSheetInformation['rowRange'] = row
-  excelSheetInformation['colRange'] = col
-  excelSheetInformation['count'] = count
-  excelSheetInformation['headingsFound'] = headings
-  excelSheetInformation['cellContent'] = cellContent
-  excelSheetInformation['output'] = output
-  return 1
-
-
 excelrefine()
 # -------------------------------------------------------------------------->>
 """    
@@ -198,28 +323,4 @@ excelrefine()
       IDs.append(studentID)
       
       counter +=1
-  
-  #Next we have to prompt the user for the information which they to filter from the old excel sheet.
-"""
-
-# -----Reserve-Code--------------------------------------------------------->>
-"""
-  --Module code-----
-  xlrd.open_workbook        Returns a workbook to edit.
-
-  --Workbook code---
-  book.nsheets              Returns the number of sheets in a workbook.
-  book.sheet_names()        Returns the names of the sheets in the workbook.
-  book.sheet_by_index(0)    Returns a sheet onject.
-
-
-  --Sheet code-----
-  sheet.name                          Returns the name of the sheet.
-  sheet.nrows                         Returns the number of rows.
-  sheet.ncols                         Returns the number of columns.
-  sheet.cell(row_index, col_index)    Returns the cell object referenced.
-
-  --Cell code------
-  cell.value                          Returns the contents of the referenced cell. 
-  cell.colname(col_index)
 """
