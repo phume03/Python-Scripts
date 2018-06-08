@@ -37,34 +37,36 @@ def excelrefine():
   while (DoNothing == False):
     print "\nHow would you like to process each column?"
     print excelSheetInformation['heading']['content']
-    print "\n0) Do nothing! \n1) Change to Upper Case \n2) Change to Lower Case \n3) Change all words to proper noun case \n4) Change first word to proper noun case\n5) Check that the contents are words only \n6) Check that the contents are numbers only \n7) Check that the contents are alphanumeric \n8) Process column statistics"   
+    print "\n0) Do nothing! \n1) Change Text to Upper Case \n2) Change Text to Lower Case \n3) Change Text to Title Format (proper noun) \n4) Change Text Sentence Format (first word to proper noun)\n5) Check that the contents are words only \n6) Check that the contents are numbers only \n7) Check that the contents are alphanumeric \n8) Process column statistics"   
     response = raw_input("")
     response = int(response)
-    column = raw_input("Please enter the column reference of the COLUMN to edit?")
-    column = int(column)
-    if (response == 0):
-      exit(0)
-    elif (response == 1):
-      changeToUpperCase(column)
-    elif (response == 2):  
-      changeToLowerCase(column)
-    elif (response == 3):
-      changeToProperNounCase(column)
-    elif (response == 4): 
-      changeToSentenceCase(column)
-    elif (response == 5):
-      processWords(column)
-    elif (response == 6):
-      processNumbers(column)  
-    elif (response == 7):
-      processAlphaNumeric(column)
-    elif (response == 8):
-      processColumnStats(column)
-    else:
-      print "Error: unexpected input!"
-      DoNothing=True
+    if (response != 0):
+      column = raw_input("Please enter the column reference of the COLUMN to edit?")
+      column = int(column)
+      if (response == 1):
+        changeToUpperCase(column)
+      elif (response == 2):  
+        changeToLowerCase(column)
+      elif (response == 3):
+        changeToProperNounCase(column)
+      elif (response == 4): 
+        changeToSentenceCase(column)
+      elif (response == 5):
+        processWords(column)
+      elif (response == 6):
+        processNumbers(column)  
+      elif (response == 7):
+        processAlphaNumeric(column)
+      elif (response == 8):
+        processColumnStats(column)
+      else:
+        print "Error: unexpected input!"
+        DoNothing=True
 
-    print "Column",column,"edited."
+      print "Column",column,"edited."
+    else:
+      print "No spreadsheet operation selected."
+      DoNothing=True
 
   print "Done editing document. Saving the changes to file."
   complete = savefile()
@@ -160,8 +162,8 @@ def sheetread():
 
 def sheetdata():
   global excelSheet, excelSheetInformation
-  row = excelSheetInformation['rowRange']
-  col = excelSheetInformation['colRange']
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+  col = excelSheetInformation['colRange'] # not to be overwritten
   count = 0
   headingsFound = False
   output = ""
@@ -195,8 +197,6 @@ def sheetdata():
       print "Unrecognized input"
       headingsFound = False
   
-  excelSheetInformation['rowRange'] = row
-  excelSheetInformation['colRange'] = col
   excelSheetInformation['heading']['rownum'] = count
   excelSheetInformation['heading']['content'] = output
   return 1
@@ -226,42 +226,93 @@ def savefile():
   return 1
 
 
-def changeToUpperCase(col):
-  # .upper()
+def changeToUpperCase(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+    # .upper()
   return 1
 
 
-def changeToLowerCase(col):
-  # .lower()
-  return 1
+def changeToLowerCase(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
 
-
-def changeToProperNounCase(col):
-
-  return 1
-
-
-def changeToSentenceCase(col):
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+    # .lower()
 
   return 1
 
 
-def processWords(col):
+def changeToProperNounCase(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+    # .title()
 
   return 1
 
 
-def processNumbers(col):
+def changeToSentenceCase(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+    # .capitalize()
+
+  return 1
+
+
+def processWords(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+
+  return 1
+
+
+def processNumbers(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
 
   return 1
 
 
 def processAlphaNumeric(col):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
 
   return 1
 
 
 def processColumnStats(col):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
 
   return 1
 
@@ -296,32 +347,4 @@ def sum():
   # apply that to each column!!!
   # determine if a column should be all caps, all lowercase, or first letter caps
   # 
-  # 
-"""    
-  #Next we want to enter the column headings to filter
-  
-  #print Current
-
-  #Now that we have the excel document that we need. We must ask for the student names from the user.
-  numStudents = raw_input("How many students do you need information for? ")
-  numStudents = int(numStudents)
-
-  #Next we must create an array in which to store the student names.
-  #Then prompt the user for the student id because it is impossible to make a mistake with this piece of information.
-  counter = 0
-  names = []
-  IDs = [] 
-  print "\nPlease append the student information first."
-  print "--------------------------------------------"
-  while counter != numStudents:
-      print "\nPlease enter the student id number of student ", counter+1,": "
-      #Counter is useful for the user to make sure they are not inputing the wrong information at any given time.
-      studentID = raw_input()
-      studentName = raw_input("Please enter the student's first name: ")
-      #Store information
-      names.append(studentName)
-      IDs.append(studentID)
-      
-      counter +=1
-"""
 excelrefine()
