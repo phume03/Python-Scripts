@@ -341,10 +341,4 @@ def sum():
 
   return 1
 
-  # *** What I need this program to do... ***
-  # i got raw excel data, i need this to format it enmas... similar to what a web form would do      
-  # read the headings and determine the data type of the cell
-  # apply that to each column!!!
-  # determine if a column should be all caps, all lowercase, or first letter caps
-  # 
 excelrefine()
