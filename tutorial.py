@@ -148,7 +148,7 @@ def stringsFunc():
 
 def listsFunc():
 	print "***Lists***"
-	print ""
+	print "A list is a collection of items. A list can be ordered or unorderedd. Python provides several options for creating lists; a typed array, a set, and the optional class. The class provides a very special way of creating collections, and is regarded as an advanced data structure. A class is special because it is user-defined, and it can contain any other data type that is possible in python, including other user-defined data types. More importantly, a class can also contain user-defined methods for manipulating the data and datastructures within the class. Thus, it is considered special, and careful consideration has to be put into writing classes."
 	l=["Blue","Red","Yellow","Black"]
 	print "list = ",l		#prints all elements in the list/array
 	print "First list element (list[0]): ",l[0]	#prints the element at index 0

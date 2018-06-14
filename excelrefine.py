@@ -218,7 +218,9 @@ def savefile():
   sheet.name                          Returns the name of the sheet.
   sheet.nrows                         Returns the number of rows.
   sheet.ncols                         Returns the number of columns.
-  sheet.cell(row_index, col_index)    Returns the cell object referenced.
+  sheet.cell(row_index, col_index)    Returns the cell object referenced
+  sheet.row_values()                  Returns a list of cells
+
   --Cell code------
   cell.value                          Returns the contents of the referenced cell. 
   cell.colname(col_index)
