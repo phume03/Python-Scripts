@@ -1,6 +1,15 @@
 import xlwt
 import xlrd
+<<<<<<< HEAD
 
+=======
+"""
+@author: Phumelela Mdluli
+@description: a simple file to refine excel data. It is advisable that you open up your file and review its contents before you run it through this script.
+@version: x.x
+@license: GPL v2.0
+"""
+>>>>>>> excelrefine
 def excelrefine():
   global fileName, excelBook, excelSheet, excelSheetInformation
 
@@ -21,6 +30,7 @@ def excelrefine():
     return 0
 
   print "\nSheet read. Processing spreadsheet data."
+<<<<<<< HEAD
   excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'count':0,'headingsFound':False,'cellContent':[],'output':""}
   data = sheetdata() # NB: count is the row # of the row with the column headings.
   if (1 != data):
@@ -30,6 +40,58 @@ def excelrefine():
 
   exit(1)
   
+=======
+  excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'heading':{'rownum':0,'content':" "}}
+  data = sheetdata()
+  if (1 != data):
+    print "Error: failed to read data."
+    return 0
+
+  print "Headings found. Preparing to edit the data."
+  DoNothing=False
+  while (DoNothing == False):
+    print "\nHow would you like to process each column?"
+    print excelSheetInformation['heading']['content']
+    print "\n0) Do nothing! \n1) Change Text to Upper Case \n2) Change Text to Lower Case \n3) Change Text to Title Format (proper noun) \n4) Change Text Sentence Format (first word to proper noun)\n5) Check that the contents are words only \n6) Check that the contents are numbers only \n7) Check that the contents are alphanumeric \n8) Process column statistics"   
+    response = raw_input("")
+    response = int(response)
+    if (response != 0):
+      column = raw_input("Please enter the column reference of the COLUMN to edit?")
+      column = int(column)
+      if (response == 1):
+        changeToUpperCase(column)
+      elif (response == 2):  
+        changeToLowerCase(column)
+      elif (response == 3):
+        changeToProperNounCase(column)
+      elif (response == 4): 
+        changeToSentenceCase(column)
+      elif (response == 5):
+        processWords(column)
+      elif (response == 6):
+        processNumbers(column)  
+      elif (response == 7):
+        processAlphaNumeric(column)
+      elif (response == 8):
+        processColumnStats(column)
+      else:
+        print "Error: unexpected input!"
+        DoNothing=True
+
+      print "Column",column,"edited."
+    else:
+      print "No spreadsheet operation selected."
+      DoNothing=True
+
+  print "Done editing document. Saving the changes to file."
+  complete = savefile()
+  if (1 != complete):
+    print "Error: failed to write data."
+    return 0
+
+  print "Changes written to file. Exiting the script."
+  return 1
+>>>>>>> excelrefine
 
 def introduction():
   # ---- Introduces the program ----
@@ -116,6 +178,7 @@ def sheetread():
 
 def sheetdata():
   global excelSheet, excelSheetInformation
+<<<<<<< HEAD
 
   row = excelSheetInformation['rowRange']
   col = excelSheetInformation['colRange']
@@ -193,6 +256,52 @@ excelrefine()
 
 # -----Reserve-Code--------------------------------------------------------->>
 """
+=======
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+  col = excelSheetInformation['colRange'] # not to be overwritten
+  count = 0
+  headingsFound = False
+  output = ""
+
+  #Identify the row with the table headings
+  print "Which row contains the column headings? "  
+  while ( headingsFound == False and count < row ):
+    output = ""
+    print "----------------------------------------------------------------------------------------------"
+    for col_index in range (0,col):        
+      value = excelSheet.row_values(count,start_colx=col_index,end_colx=col_index+1)
+      if (value == " "):
+        output = output + " | "
+      else:
+        output = output + "(" + str(col_index) + ") " + str(value[0])
+
+      if (col_index!=col-1):
+        output = output + " | "
+  
+    print output
+    print "----------------------------------------------------------------------------------------------"    
+    response = raw_input("Enter (c) if these are the correct headings. Enter (n) to inspect the next rows. Or enter (x) or Ctrl+c to halt the program." )
+    if ( response == "n" or response == "N"):
+      headingsFound = False
+      count += 1
+    elif (response == "c" or response == "C"):
+        headingsFound = True
+    elif (response == "x" or response == "X"):
+      return 0
+    else:
+      print "Unrecognized input"
+      headingsFound = False
+  
+  excelSheetInformation['heading']['rownum'] = count
+  excelSheetInformation['heading']['content'] = output
+  return 1
+  
+
+def savefile():
+  global fileName, excelBook, excelSheet, excelSheetInformation
+  """
+  # ---- Reserve-Code ---->>
+>>>>>>> excelrefine
   --Module code-----
   xlrd.open_workbook        Returns a workbook to edit.
 
@@ -201,14 +310,145 @@ excelrefine()
   book.sheet_names()        Returns the names of the sheets in the workbook.
   book.sheet_by_index(0)    Returns a sheet onject.
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> excelrefine
   --Sheet code-----
   sheet.name                          Returns the name of the sheet.
   sheet.nrows                         Returns the number of rows.
   sheet.ncols                         Returns the number of columns.
+<<<<<<< HEAD
   sheet.cell(row_index, col_index)    Returns the cell object referenced.
+=======
+  sheet.cell(row_index, col_index)    Returns the cell object referenced
+  sheet.row_values()                  Returns a list of cells
+>>>>>>> excelrefine
 
   --Cell code------
   cell.value                          Returns the contents of the referenced cell. 
   cell.colname(col_index)
+<<<<<<< HEAD
 """
+=======
+"""  
+  return 1
+
+
+def changeToUpperCase(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+    # .upper()
+  return 1
+
+
+def changeToLowerCase(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+    # .lower()
+
+  return 1
+
+
+def changeToProperNounCase(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+    # .title()
+
+  return 1
+
+
+def changeToSentenceCase(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+    # .capitalize()
+
+  return 1
+
+
+def processWords(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+
+  return 1
+
+
+def processNumbers(col_index):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+
+  return 1
+
+
+def processAlphaNumeric(col):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+
+  return 1
+
+
+def processColumnStats(col):
+  global excelSheet, excelSheetInformation
+  row = excelSheetInformation['rowRange'] # not to be overwritten
+
+  for data_row in range (1, row):
+    value = excelSheet.row_values(data_row,start_colx=col_index,end_colx=col_index+1)
+    print value
+
+  return 1
+
+
+def min():
+
+  return 1
+
+ 
+def max():
+
+  return 1
+
+
+def mode():
+
+  return 1
+
+
+def average():
+
+  return 1
+
+
+def sum():
+
+  return 1
+
+excelrefine()
+>>>>>>> excelrefine

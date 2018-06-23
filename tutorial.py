@@ -148,7 +148,7 @@ def stringsFunc():
 
 def listsFunc():
 	print "***Lists***"
-	print ""
+	print "A list is a collection of items. A list can be ordered or unorderedd. Python provides several options for creating lists; a typed array/list, a set/tuple, dictionary and the optional class.\nThe python array is special because arrays are typically immutable. However, with the python list, we can not only edit its contents, but we can add or remove items thus affecting the array size (or number of indexes). The set/tuple is an unkeyed list of items, similar to a traditional array. The dictionary is similar to the javascript object notation or JSON object. We can say a dictionary is a key-value pair collection of items. Each entry into the dictionary has a corresponding key with which to reference the entry. The class provides a very special way of creating collections, and is regarded as an advanced data structure. A class is special because it is user-defined, and it can contain any other data type that is possible in python, including other user-defined data types. More importantly, a class can also contain user-defined methods for manipulating the data and datastructures within the class. Thus, it is considered special, and careful consideration has to be put into writing classes. Provided below are examples of each data structure as well as clearer definitions of what they are.\nBelow are some examples of the list data structure and some common ways of using it:\n"
 	l=["Blue","Red","Yellow","Black"]
 	print "list = ",l		#prints all elements in the list/array
 	print "First list element (list[0]): ",l[0]	#prints the element at index 0
@@ -167,7 +167,7 @@ def listsFunc():
 	print "Reverse the list (list.reverse())."
 	print "list= ",l
 	print ""
-	print "Python Tuples: a sequence of data elements separated by a comma e.g point = (m,n), point[0] = m, and point[1] = n."
+	print "Python Tuples: a sequence of data elements separated by a comma e.g point = (m,n), point[0] = m, and point[1] = n. Below are some examples of the tuple data structure and some of the common ways that it is used:"
 	point=(3,4)
 	point2=(2,6,12)
 	print "(x,y) = ",point
@@ -176,8 +176,9 @@ def listsFunc():
 	print "(a,b,c) = ",point2
 	print "a = ",point2[0]
 	print "b = ",point2[1]
+        print "c = ",point2[2]
 	print ""
-	print "Python Dictionaries: an unordered set of key, value pairs. A dictionary object is enclosed by a pair of curly braces. e.g. dict = {key 1: value 1, key 2: value 2}."
+	print "Python Dictionaries: an unordered set of key, value pairs. A dictionary object is enclosed by a pair of curly braces. e.g. dict = {key 1: value 1, key 2: value 2}. Below are some examples of the dictionary data structure and some of the common ways that it is used:"
 	words={}
 	words["Hello"]="Bonjour"
 	words["Yes"]="Oui"
@@ -202,7 +203,10 @@ def listsFunc():
 	print "We can reuse the old key, \"Yes\"."
 	words["Yes"]="Oui!"
 	print "words = ",words
+        spaceFunc()       
 
+
+def typecasting():
 	print "***DataType Casting***"
 	x=3
 	y=2.153153153153153153	
@@ -557,7 +561,7 @@ def mainFunc():
 	print "Hi there, this is a very basic python tutorial."
 	exit=0
 	while exit==0:
-		response = raw_input("options:\n0) QUIT\n1) BASICS\n2) CONTROL FLOW\n3) USER INPUT\n4) STRINGS\n5) LISTS\n6) FUNCTIONS\n7) FUN EXAMPLES\n")
+		response = raw_input("options:\n0) QUIT\n1) BASICS\n2) CONTROL FLOW\n3) USER INPUT\n4) STRINGS\n5) LISTS\n6) FUNCTIONS\n7) TYPE CASTING\n8) FUN EXAMPLES\n")
 
 		response = int(response)
 	
@@ -590,6 +594,10 @@ def mainFunc():
 			functions()
 
                 elif response==7:
+                        spaceFunc()
+                        typecasting()
+
+                elif response==8:
                         spaceFunc()
                         funExamples()
                 #PythonInfo Wiki, Simple Programs by Steve Howell
