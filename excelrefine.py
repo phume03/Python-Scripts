@@ -1,14 +1,15 @@
 #! /usr/bin/env python
 import xlrd
 import os
+#import xlwt
 
 """
 @author: Phumelela Mdluli
 @description: a simple file to refine excel data. It is advisable that you open up your file and review its contents before you run it through this script.
-@version: 1.1
+@version: 1.2
 @license: GPL v2.0
 """
-
+global fileName, excelBook, excelSheet, excelSheetInformation
 def excelRefine():
   global fileName, excelBook, excelSheet, excelSheetInformation
   intro = introduction() # This section introduces the program.
@@ -162,33 +163,40 @@ def introduction():
 
 def fileread():
   # ---- Reads an excel file ----
-  end = False
   global excelBook, fileName
+  end = False
   while end == False:
-    directory = raw_input("Please enter the complete file directory? ")
-    # Windows preset; directory = "c:\python26\\"  
-    fileName0 = raw_input("Please enter the name of the spreadsheet file that you would like to read from: ")
-    # Test file for production; fileName0 = "student information"    
-    directory = directory+fileName0
-    
+    directory = os.getcwd()
+    print "The current working directory is: "+directory+". Would you like to change it?"
+    response = raw_input("Y/N ")
+    response = response.strip()
+    if (response == "Y" or response == "y"):
+      directory = raw_input("Enter the complete directory path for your file: ")	
+      os.chdir(directory)
+    else:
+      # keep default directory
+      pass
+    fileName = raw_input("Please enter the file name (do not include the extension): ")
+    directory = directory+fileName
+    end = True
     try:
-      fileName = directory+".xlsx"     #to handle office 2007 (ext: .xlsx)
-      excelBook = xlrd.open_workbook(fileName, "rb")
-      end = True
+      excelBook = xlrd.open_workbook(directory+".xlsx", "rb") #to handle office 2007 (ext: .xlsx)
     except:
-       try:
-         fileName = directory + ".xls" #to handle office 2003 or earlier (ext: .xls)
-         excelBook = xlrd.open_workbook(fileName, "rb")
-         end = True
-       except:
-         print "Could not find the requested file. Would you like to try again?"
-         response = raw_input("(Y/n)")
-         response = response.strip()
-         if (response == "Y" or response == "y"): 
-           end = False
-         else:
-           end = True
-           return 0
+      print "File not in xlsx format."
+      try:
+        excelBook = xlrd.open_workbook(directory + ".xls", "rb") #to handle office 2003 or earlier (ext: .xls)
+      except:
+        print "File not in xls format.\nFile could not be found.\nPlease check the file name.\nWould you like to try again?"
+        response = raw_input("(Y/n)")
+        response = response.strip()
+        if (response == "Y" or response == "y"): 
+          end = False
+        else:
+          pass
+      finally:
+        pass
+    finally:
+      pass
 
   return 1
 
