@@ -147,8 +147,8 @@ def excelRefine():
   """
 # ============================================================================================>>>
 
+# Introduce the program
 def introduction():
-  # ---- Introduces the program ----
   introduction = "Excel Data Filter 1.0.1 (c) May 2013\n"
   introduction = introduction+"------------------------------------\n"
   introduction = introduction+""
@@ -156,8 +156,8 @@ def introduction():
   print introduction
   return 1
 
+# Read an excel file
 def fileread():
-  # ---- Reads an excel file ----
   global excelBook, fileName
   end = False
   while end == False:
@@ -203,8 +203,8 @@ def fileread():
 
   return 1
 
+# Read the excel book to expose sheets
 def sheetread():
-  # ---- Reads the excel book to expose sheets ----
   global excelSheet, excelBook, fileName, excelSheetInformation
   sheetFound = False
   while (sheetFound == False):     
@@ -247,107 +247,56 @@ def sheetread():
     'colRange':excelSheet.ncols,
     'headingsFound':False,
     'heading':{
-      'rownum':0,
+      'rowNum':0,
       'content':" "
-    }
+    },
+    'count':0
   }
 
   return 1
 
+# Identify the column headings
 def sheetheading():
   global excelSheet, excelSheetInformation
-  excelSheetInformation = {
-    'sheetName':excelSheet.name,
-    'rowRange':excelSheet.nrows,
-    'colRange':excelSheet.ncols,
-    'headingsFound':False,
-    'heading':{
-      'rownum':0,
-      'content':" "
-    }
-  }
-
   row = excelSheetInformation['rowRange']
   col = excelSheetInformation['colRange']
-  count = excelSheetInformation['count'] 
-  headings = excelSheetInformation['headingsFound']
-  cellContent = excelSheetInformation['cellContent']
-  output = excelSheetInformation['output']
-  
-# Identify the column headings
-	rowRange = sheet.nrows
-	colRange = sheet.ncols
-	count = 0
-	headingsFound = False
-	print "\n\n... Checking rows for column headings...  "
-	while (headingsFound==False and count<rowRange):
-		print "--------------------------------------"
-		cellContent = sheet.row_values(count,start_colx=0, end_colx=colRange)
-		output = ""
-		for x in range (len(cellContent)):
-			cellContent[x] = str(cellContent[x])
-			if (cellContent[x] == " "):
-				output += "  "
-			else:
-				output += cellContent[x]
-				output += str(" | ")
-		
-		print "Headings: ", output
-		print "--------------------------------------"
-		response = raw_input("Enter (c) if these are the correct headings. Otherwise, enter (n) to inspect the next rows... ")
-		if (response.lower()=="n"):
-			headingsFound=False
-			count+=1
-		else:
-			if (response.lower()=="c"):
-				print "\nHeadings found on row number ",count+1
-				headingsFound=True
-			else:
-				print "Unrecognized input"
-				headingsFound = False
-				continue
-  return 1
-
-row = excelSheetInformation['rowRange'] # not to be overwritten
-  col = excelSheetInformation['colRange'] # not to be overwritten
-  count = 0
-  headingsFound = False
+  count = excelSheetInformation['heading']['rowNum']
+  headingsFound = excelSheetInformation['headingsFound']
+  cellContent = []
   output = ""
-
-  #Identify the row with the table headings
-  print "Which row contains the column headings? "  
-  while ( headingsFound == False and count < row ):
+  while ((headingsFound==False) and (count<row)):
+    print "--------------------------------------"
+    cellContent = excelSheet.row_values(count,start_colx=0, end_colx=col)
+    count = count + 1
     output = ""
-    print "----------------------------------------------------------------------------------------------"
-    for col_index in range (0,col):        
-      value = excelSheet.row_values(count,start_colx=col_index,end_colx=col_index+1)
-      if (value == " "):
-        output = output + " | "
+    for x in range (len(cellContent)):
+      cellContent[x] = str(cellContent[x])
+      if (cellContent[x] == " "):
+        output += "  "
       else:
-        output = output + "(" + str(col_index) + ") " + str(value[0])
-
-      if (col_index!=col-1):
-        output = output + " | "
-  
-    print output
-    print "----------------------------------------------------------------------------------------------"    
-    response = raw_input("Enter (c) if these are the correct headings. Enter (n) to inspect the next rows. Or enter (x) or Ctrl+c to halt the program." )
-    response = response.strip()
-    if ( response == "n" or response == "N"):
-      headingsFound = False
-      count += 1
-    elif (response == "c" or response == "C"):
-        headingsFound = True
-    elif (response == "x" or response == "X"):
-      return 0
+	output += cellContent[x]
+	output += str(" | ")
+		
+    print "Headings: ", output
+    print "--------------------------------------"
+    response = raw_input("Enter (c) if these are the correct headings. Otherwise, enter (n) to inspect the next rows... ")
+    if (response.lower()=="n"):
+      headingsFound=False
+      count+=1
+    elif (response.lower()=="c"):
+      print "\nHeadings found on row number ",count
+      headingsFound=True
     else:
       print "Unrecognized input"
       headingsFound = False
-  
-  excelSheetInformation['heading']['rownum'] = count
+      count=row
+    
+    print row, col, count, headingsFound
+    pass
+  excelSheetInformation['headingsFound'] = headingsFound
+  excelSheetInformation['heading']['rowNum'] = count
   excelSheetInformation['heading']['content'] = output
   return 1
-  #=================================================================== >>>
 
 def sheetdata():
   global excelSheet, excelSheetInformation
