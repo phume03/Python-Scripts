@@ -4,3 +4,4 @@ class testclass(object):
 
   def __str__(self):
     return self.testvar
+

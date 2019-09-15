@@ -1,0 +1,7 @@
+<file_created time="Sun Jun 24 22:06:54 CAT 2012">
+<command_run time="Sun Jun 24 22:07:04 CAT 2012">import random></command_run>
+<command_run time="Sun Jun 24 22:07:14 CAT 2012">rand.random()></command_run>
+<command_run time="Sun Jun 24 22:07:19 CAT 2012">rand.random(0,1)></command_run>
+<menu_button time="Sun Jun 24 22:08:04 CAT 2012">Load Program</menu_button>
+<file_saved time="Sun Jun 24 22:08:14 CAT 2012">C:\Users\extensa\Desktop\rand</file_saved>
+</file_created>

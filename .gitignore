@@ -1,0 +1,4 @@
+# Files to omit on add/commit
+TestFile.*
+helloWorld.py
+

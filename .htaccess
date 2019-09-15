@@ -1,0 +1,4 @@
+# Block listing of directory contents
+	Options -Indexes
+	IndexIgnore *
+
