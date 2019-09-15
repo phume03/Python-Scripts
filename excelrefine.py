@@ -6,97 +6,126 @@ import os
 """
 @author: Phumelela Mdluli
 @description: a simple file to refine excel data. It is advisable that you open up your file and review its contents before you run it through this script.
-@version: 1.2
+@version: 1.3
 @license: GPL v2.0
 """
 global fileName, excelBook, excelSheet, excelSheetInformation
+fileName = ""
+excelBook = ""
+excelSheet = ""
+excelSheetInformation = ""
+
 def excelRefine():
   global fileName, excelBook, excelSheet, excelSheetInformation
   intro = introduction() # This section introduces the program.
   if (1 != intro):
     print "Error: failed to startup. Terminating the script."
     return 0
-
   book = fileread() # This function reads from the excel file. It is faster to read the document once and access the information from memory.
   if (1 != book):
     print "Error: failed to read file. Terminating the script."
     return 0
+  print "\nFile or workbook read. Finding a sheet to read."
+  sheet = sheetread()
+  if (1 != sheet):
+    print "Error: failed to read workbook. Terminating the script."
+    return 0
+  print "\nSheet read. Processing spreadsheet data."
+  
+
+  """
+  excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'count':0,'headingsFound':False,'cellContent':[],'output':""}
+  data = sheetdata() # NB: count is the row # of the row with the column headings.
+  if (1 != data):
+    print "Error: failed to read data."
+    return 0
+  
+  """
+  exit(1)
+  """
+  excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'heading':{'rownum':0,'content':" "}}
+  data = sheetdata()
+  if (1 != data):
+    print "Error: failed to read data."
+    return 0
+
+  readNextSheet=True
+  while(readNextSheet == True):
+    sheet = sheetread() # Given any document, we first have to know which sheet to read from.
+    if (1 != sheet):
+      print "Error: failed to read sheet(s). Terminating the script."
+      return 0
+
+    print "\nRead ",excelSheetInformation['sheetName'],". Processing spreadsheet data."    
+    data = sheetdata()
+    if (1 != data):
+      print "Error: failed to read data. Terminating the script."
+      return 0
+
+    print "Headings found. Preparing to edit the data."
+    DoNothing=False
+    while (DoNothing == False):
+      print "\nHow would you like to process each column?"
+      print excelSheetInformation['heading']['content']
+      print "\n0) Do nothing! \n1) Change Text to Upper Case \n2) Change Text to Lower Case \n3) Change Text to Title Format (proper noun) \n4) Change Text Sentence Format (first word to proper noun)\n5) Check that the contents are words only \n6) Check that the contents are numbers only \n7) Check that the contents are alphanumeric \n8) Process column statistics"   
+      response = raw_input("")
+      response = int(response)
+      if (response != 0):
+        column = raw_input("Please enter the column reference of the COLUMN to edit?")
+        column = int(column)
+        if (response == 1):
+          changeToUpperCase(column)
+        elif (response == 2):  
+          changeToLowerCase(column)
+        elif (response == 3):
+          changeToProperNounCase(column)
+        elif (response == 4): 
+          changeToSentenceCase(column)
+        elif (response == 5):
+          processWords(column)
+        elif (response == 6):
+          processNumbers(column)  
+        elif (response == 7):
+          processAlphaNumeric(column)
+        elif (response == 8):
+          processColumnStats(column)
+        else:
+          print "Error: unexpected input!"
+          DoNothing=True
+
+        print "Column",column,"edited."
+      else:
+        print "No spreadsheet operation selected."
+        DoNothing=True
+
+    print "Done editing ",excelSheetInformation['sheetName'],". Saving the changes to workbook."
+    complete = savesheet()
+    if (1 != complete):
+      print "Error: failed to save sheet data. Terminating the script."
+      return 0
+
+    response = raw_input("Changes written to workbook. Would you like to edit another sheet? Y/N")
+    response = response.strip()
+    if (response== "Y" or response=="y"):
+      readNextSheet = True
+    elif (response=="N" or response=="n"):
+      readNextSheet = False
+    else:
+      print "Error: unexpected response. Proceeding to saving the workbook."
+
+  print "Done editing the workbook. Saving the changes to file."
+  complete = savefile()
+  if (1 != complete):
+    print "Error: failed to write data."
+    return 0
+
+  print "Changes written to file. Exiting the script."
+  return 1
+  """
 
   """	
-	end = False
-	while end==False:
-		directory = os.getcwd()
-		print "The current working directory is: "+directory
-		response = raw_input("Would you like to change it? Y/N  ")
-		if (response.lower()=="y"):
-			directory = raw_input("Enter the directory path for your file: ")	
-			os.chdir(directory)
-
-		fileName = raw_input("Please enter the file name (do not include the extension): ")
-
-		try:
-			fileNameX = directory+"/"+fileName+".xlsx" #to handle Office 2007 (ext: .xlsx)
-			end = True		
-		except:
-			print "File not in xlsx format."
-			end = False
-
-		try:
-			fileNameX = directory+"/"+fileName+".xls" #to handle Office 2003 or earlier (ext: .xls)
-			end = True
-		except:
-			print "File not in xls format.\nFile could not be found. Please check the file and try again."
-			end = False
-	
-	excelBook = xlrd.open_workbook(fileNameX, "rb")
 	#Given any document, we first have to know which sheet to read from.
 	print "\nFile read. Select the next option: "
-
-	sheetFound = False
-	while (sheetFound == False):
-		print "--------------------------------------"
-		print "(1) Show sheet names. "
-		print "(2) Enter sheet name. "
-		response = raw_input("--------------------------------------\n")
-		response = int(response)
-
-		if (response==1):
-			print "--------------------------------------"
-			print "Sheets found in ",fileName,"\n"
-			count = 0
-			for sheet_name in excelBook.sheet_names():
-				count+=1
-				print "(",count,")",sheet_name
-
-			print "--------------------------------------"
-			sheetIndex = raw_input("Which sheet would you like to access: ")
-			sheetIndex = int(sheetIndex)
-			sheetIndex -= 1
-
-			try:
-				sheet = excelBook.sheet_by_index(sheetIndex)
-				sheetFound = True
-			except:
-				print "Error: Unrecognized value or index out of bounds."
-				sheetFound = False
-				continue
-		else:
-			if (response==2):
-				print "--------------------------------------"
-				sheetName = raw_input("Sheet Name: ")
-				try:
-					sheet = excelBook.sheet_by_name(sheetName)
-					sheetFound = True
-				except:
-					print "Error: Invalid name. Please check that the sheet is spelled correctly, or that it exists and try again."
-					sheetFound = False
-					continue
-			else:
-				print "--------------------------------------"
-				print "Input not recognized, please try again. "
-				sheetFound = False
-				continue
-	# ========================================================
 
 	# Identify the column headings
 	rowRange = sheet.nrows
@@ -157,7 +186,7 @@ def introduction():
   introduction = "Excel Data Filter 1.0.1 (c) May 2013\n"
   introduction = introduction+"------------------------------------\n"
   introduction = introduction+""
-  introduction = introduction+"Authors: Phumelela Mdluli"
+  introduction = introduction+"Authors: Phumelela Mdluli\n"
   print introduction
   return 1
 
@@ -177,27 +206,120 @@ def fileread():
       # keep default directory
       pass
     fileName = raw_input("Please enter the file name (do not include the extension): ")
-    directory = directory+fileName
+    directory = directory+os.sep+fileName
     end = True
     try:
-      excelBook = xlrd.open_workbook(directory+".xlsx", "rb") #to handle office 2007 (ext: .xlsx)
+      tempFilename = directory+".xlsx"
+      excelBook = xlrd.open_workbook(tempFilename, "rb") #to handle office 2007 (ext: .xlsx)
     except:
       print "File not in xlsx format."
       try:
-        excelBook = xlrd.open_workbook(directory + ".xls", "rb") #to handle office 2003 or earlier (ext: .xls)
+        tempFilename = directory+".xls"
+        excelBook = xlrd.open_workbook(tempFilename, "rb") #to handle office 2003 or earlier (ext: .xls)
       except:
-        print "File not in xls format.\nFile could not be found.\nPlease check the file name.\nWould you like to try again?"
-        response = raw_input("(Y/n)")
-        response = response.strip()
-        if (response == "Y" or response == "y"): 
-          end = False
-        else:
+        try:
+          tempFilename = directory+".ods"
+          excelBook = xlrd.open_workbook(tempFilename, "rb") #to handle open office docs (ext: .ods)          
+        except:
+          print "File not in xls format.\nFile could not be found.\nPlease check the file name.\nWould you like to try again?"
+          response = raw_input("(Y/n)")
+          response = response.strip()
+          if (response == "Y" or response == "y"): 
+            end = False
+          else:
+            pass
+        finally:
           pass
       finally:
         pass
     finally:
       pass
 
+  return 1
+
+def sheetread():
+  # ---- Reads the excel book to expose sheets ----
+  global excelSheet, excelBook, fileName, excelSheetInformation
+  sheetFound = False
+  while (sheetFound == False):     
+    print "----------------------------------"
+    print "(1)  Show sheet name(s). "
+    print "(2)  Select sheet: "
+    response = raw_input("----------------------------------\n")
+    response = int(response)
+
+    if (response == 1):
+      print "----------------------------------"
+      print "Sheets found in ",fileName, "\n"
+      count = 1
+      for sheet_name in excelBook.sheet_names():
+        print "(",count,")",sheet_name
+        count += 1
+      print "----------------------------------"
+      sheetFound = False
+    elif (response == 2):
+      sheetRef = raw_input("Enter the sheet by name or numeric-index: ")
+      if (sheetRef.isdigit()):
+        sheetRef = int(sheetRef)
+        sheetRef -= 1
+        excelSheet = excelBook.sheet_by_index(sheetRef)
+        sheetFound = True
+      elif (sheetRef.isalpha()):
+        excelSheet = excelBook.sheet_by_name(sheetRef)
+        sheetFound = True
+      else:
+        print "----------------------------------"
+        print "Input not recognize, please try again. "
+        sheetFound = False        
+    else:
+      sheetFound = True
+      return 0
+
+  excelSheetInformation = {'sheetName':excelSheet.name,'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'heading':{'rownum':0,'content':" "}}
+  return 1
+
+def sheetdata():
+  global excelSheet, excelSheetInformation
+
+  row = excelSheetInformation['rowRange']
+  col = excelSheetInformation['colRange']
+  count = excelSheetInformation['count'] 
+  headings = excelSheetInformation['headingsFound']
+  cellContent = excelSheetInformation['cellContent']
+  output = excelSheetInformation['output']
+  
+  #Identify the row with the table headings
+  print "Which row contains the column headings? "  
+  while ( headings == False and count < row ):
+    print "----------------------------------------------------------------------------------------------"
+    cellContent = excelSheet.row_values(count,start_colx=0, end_colx=col)
+    for x in range (len(cellContent)):        
+      cellContent[x] = str(cellContent[x])
+      if (cellContent[x] == " "):
+        output += "   "
+      else:
+        output += cellContent[x]
+        output += str("  |  ")   
+        
+    print "Headings: ", output
+    print "----------------------------------------------------------------------------------------------"    
+    response = raw_input("Enter (c) if these are the correct headings. Otherwise, enter (n) to inspect the next rows... " )
+    if ( response == "n"):
+      headingsFound = False
+      count += 1
+    else:
+      if (response == "c"):
+        headingsFound = True
+      else:
+        print "Unrecognized input"
+        headingsFound = False
+  
+  excelSheetInformation['rowRange'] = row
+  excelSheetInformation['colRange'] = col
+  excelSheetInformation['count'] = count
+  excelSheetInformation['headingsFound'] = headings
+  excelSheetInformation['cellContent'] = cellContent
+  excelSheetInformation['output'] = output
   return 1
 
 excelRefine()
