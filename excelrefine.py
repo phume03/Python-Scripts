@@ -1,6 +1,5 @@
 import xlwt
 import xlrd
-<<<<<<< HEAD
 
 =======
 """
@@ -9,7 +8,6 @@ import xlrd
 @version: x.x
 @license: GPL v2.0
 """
->>>>>>> excelrefine
 def excelrefine():
   global fileName, excelBook, excelSheet, excelSheetInformation
 
@@ -26,9 +24,8 @@ def excelrefine():
   print "\nSpreadsheet file read. Finding a spreadsheet to read."
   readNextSheet=True
 
-<<<<<<< HEAD
   print "\nSheet read. Processing spreadsheet data."
-<<<<<<< HEAD
+
   excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'count':0,'headingsFound':False,'cellContent':[],'output':""}
   data = sheetdata() # NB: count is the row # of the row with the column headings.
   if (1 != data):
@@ -38,19 +35,17 @@ def excelrefine():
 
   exit(1)
   
-=======
   excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'heading':{'rownum':0,'content':" "}}
   data = sheetdata()
   if (1 != data):
     print "Error: failed to read data."
     return 0
-=======
+
   while(readNextSheet == True):
     sheet = sheetread() # Given any document, we first have to know which sheet to read from.
     if (1 != sheet):
       print "Error: failed to read sheet(s). Terminating the script."
       return 0
->>>>>>> excelrefine
 
     print "\nRead ",excelSheetInformation['sheetName'],". Processing spreadsheet data."    
     data = sheetdata()
@@ -117,7 +112,6 @@ def excelrefine():
 
   print "Changes written to file. Exiting the script."
   return 1
->>>>>>> excelrefine
 
 def introduction():
   # ---- Introduces the program ----
@@ -206,7 +200,6 @@ def sheetread():
 
 def sheetdata():
   global excelSheet, excelSheetInformation
-<<<<<<< HEAD
 
   row = excelSheetInformation['rowRange']
   col = excelSheetInformation['colRange']
@@ -284,7 +277,6 @@ excelrefine()
 
 # -----Reserve-Code--------------------------------------------------------->>
 """
-=======
   row = excelSheetInformation['rowRange'] # not to be overwritten
   col = excelSheetInformation['colRange'] # not to be overwritten
   count = 0
@@ -338,11 +330,10 @@ def savesheet():
 
 
 def savefile():
-<<<<<<< HEAD
   global fileName, excelBook, excelSheet, excelSheetInformation
   """
   # ---- Reserve-Code ---->>
->>>>>>> excelrefine
+
   --Module code-----
   xlrd.open_workbook        Returns a workbook to edit.
 
@@ -351,34 +342,25 @@ def savefile():
   book.sheet_names()        Returns the names of the sheets in the workbook.
   book.sheet_by_index(0)    Returns a sheet onject.
 
-<<<<<<< HEAD
-
-=======
->>>>>>> excelrefine
   --Sheet code-----
   sheet.name                          Returns the name of the sheet.
   sheet.nrows                         Returns the number of rows.
   sheet.ncols                         Returns the number of columns.
-<<<<<<< HEAD
   sheet.cell(row_index, col_index)    Returns the cell object referenced.
-=======
   sheet.cell(row_index, col_index)    Returns the cell object referenced
   sheet.row_values()                  Returns a list of cells
->>>>>>> excelrefine
 
   --Cell code------
   cell.value                          Returns the contents of the referenced cell. 
   cell.colname(col_index)
-<<<<<<< HEAD
 """
-=======
+
 """  
-=======
+
   global fileName, excelBook
   _fileName = fileName.split(".")
   fileName = _fileName[0]+"_save"+"."+_fileName[1]
   excelBook.save(fileName)
->>>>>>> excelrefine
   return 1
 
 
@@ -497,11 +479,10 @@ def sum():
 
   return 1
 
-<<<<<<< HEAD
 excelrefine()
->>>>>>> excelrefine
-=======
+
+
 run = excelrefine()
 if (1 != run):
   print "Error: failed to run. Terminating the script."
->>>>>>> excelrefine
+
