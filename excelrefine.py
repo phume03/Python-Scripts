@@ -5,11 +5,12 @@ import os
 """
 @author: Phumelela Mdluli
 @description: a simple file to refine excel data. It is advisable that you open up your file and review its contents before you run it through this script.
-@version: 1.0
+@version: 1.1
 @license: GPL v2.0
 """
 
 def excelRefine():
+  global fileName, excelBook, excelSheet, excelSheetInformation
   intro = introduction() # This section introduces the program.
   if (1 != intro):
     print "Error: failed to startup. Terminating the script."
@@ -150,8 +151,6 @@ def excelRefine():
   """
 # ============================================================================================>>>
 
-
-
 def introduction():
   # ---- Introduces the program ----
   introduction = "Excel Data Filter 1.0.1 (c) May 2013\n"
@@ -192,7 +191,5 @@ def fileread():
            return 0
 
   return 1
-
-
 
 excelRefine()
