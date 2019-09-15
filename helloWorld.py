@@ -1,10 +1,10 @@
 #!/usr/bin/envpython
-import tkinter as tk
+import Tkinter as tk
 import turtle
 
 class Application(tk.Frame):
 	def __init__(self,master=None):
-		super().__init__(master)
+		super(tk.Frame).__init__(master)
 		self.pack()
 		self.create_widgets()
 	
