@@ -6,7 +6,7 @@ import os
 """
 @author: Phumelela Mdluli
 @description: a simple file to refine excel data. It is advisable that you open up your file and review its contents before you run it through this script.
-@version: 1.3
+@version: 1.4
 @license: GPL v2.0
 """
 global fileName, excelBook, excelSheet, excelSheetInformation
@@ -31,16 +31,11 @@ def excelRefine():
     print "Error: failed to read workbook. Terminating the script."
     return 0
   print "\nSheet read. Processing spreadsheet data."
-  
-
-  """
-  excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'count':0,'headingsFound':False,'cellContent':[],'output':""}
   data = sheetdata() # NB: count is the row # of the row with the column headings.
   if (1 != data):
     print "Error: failed to read data."
     return 0
   
-  """
   exit(1)
   """
   excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'heading':{'rownum':0,'content':" "}}
