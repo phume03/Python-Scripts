@@ -15,20 +15,18 @@ def excelrefine():
 
   intro = introduction() # This section introduces the program.
   if (1 != intro):
-    print "Error: failed to startup."
+    print "Error: failed to startup. Terminating the script."
     return 0
 
   book = fileread() # This function reads from the excel file. It is faster to read the document once and access the information from memory.
   if (1 != book):
-    print "Error: failed to read file."
+    print "Error: failed to read file. Terminating the script."
     return 0
 
   print "\nSpreadsheet file read. Finding a spreadsheet to read."
-  sheet = sheetread() # Given any document, we first have to know which sheet to read from.
-  if (1 != sheet):
-    print "Error: failed to read sheet(s)."
-    return 0
+  readNextSheet=True
 
+<<<<<<< HEAD
   print "\nSheet read. Processing spreadsheet data."
 <<<<<<< HEAD
   excelSheetInformation = {'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'count':0,'headingsFound':False,'cellContent':[],'output':""}
@@ -46,44 +44,72 @@ def excelrefine():
   if (1 != data):
     print "Error: failed to read data."
     return 0
+=======
+  while(readNextSheet == True):
+    sheet = sheetread() # Given any document, we first have to know which sheet to read from.
+    if (1 != sheet):
+      print "Error: failed to read sheet(s). Terminating the script."
+      return 0
+>>>>>>> excelrefine
 
-  print "Headings found. Preparing to edit the data."
-  DoNothing=False
-  while (DoNothing == False):
-    print "\nHow would you like to process each column?"
-    print excelSheetInformation['heading']['content']
-    print "\n0) Do nothing! \n1) Change Text to Upper Case \n2) Change Text to Lower Case \n3) Change Text to Title Format (proper noun) \n4) Change Text Sentence Format (first word to proper noun)\n5) Check that the contents are words only \n6) Check that the contents are numbers only \n7) Check that the contents are alphanumeric \n8) Process column statistics"   
-    response = raw_input("")
-    response = int(response)
-    if (response != 0):
-      column = raw_input("Please enter the column reference of the COLUMN to edit?")
-      column = int(column)
-      if (response == 1):
-        changeToUpperCase(column)
-      elif (response == 2):  
-        changeToLowerCase(column)
-      elif (response == 3):
-        changeToProperNounCase(column)
-      elif (response == 4): 
-        changeToSentenceCase(column)
-      elif (response == 5):
-        processWords(column)
-      elif (response == 6):
-        processNumbers(column)  
-      elif (response == 7):
-        processAlphaNumeric(column)
-      elif (response == 8):
-        processColumnStats(column)
+    print "\nRead ",excelSheetInformation['sheetName'],". Processing spreadsheet data."    
+    data = sheetdata()
+    if (1 != data):
+      print "Error: failed to read data. Terminating the script."
+      return 0
+
+    print "Headings found. Preparing to edit the data."
+    DoNothing=False
+    while (DoNothing == False):
+      print "\nHow would you like to process each column?"
+      print excelSheetInformation['heading']['content']
+      print "\n0) Do nothing! \n1) Change Text to Upper Case \n2) Change Text to Lower Case \n3) Change Text to Title Format (proper noun) \n4) Change Text Sentence Format (first word to proper noun)\n5) Check that the contents are words only \n6) Check that the contents are numbers only \n7) Check that the contents are alphanumeric \n8) Process column statistics"   
+      response = raw_input("")
+      response = int(response)
+      if (response != 0):
+        column = raw_input("Please enter the column reference of the COLUMN to edit?")
+        column = int(column)
+        if (response == 1):
+          changeToUpperCase(column)
+        elif (response == 2):  
+          changeToLowerCase(column)
+        elif (response == 3):
+          changeToProperNounCase(column)
+        elif (response == 4): 
+          changeToSentenceCase(column)
+        elif (response == 5):
+          processWords(column)
+        elif (response == 6):
+          processNumbers(column)  
+        elif (response == 7):
+          processAlphaNumeric(column)
+        elif (response == 8):
+          processColumnStats(column)
+        else:
+          print "Error: unexpected input!"
+          DoNothing=True
+
+        print "Column",column,"edited."
       else:
-        print "Error: unexpected input!"
+        print "No spreadsheet operation selected."
         DoNothing=True
 
-      print "Column",column,"edited."
-    else:
-      print "No spreadsheet operation selected."
-      DoNothing=True
+    print "Done editing ",excelSheetInformation['sheetName'],". Saving the changes to workbook."
+    complete = savesheet()
+    if (1 != complete):
+      print "Error: failed to save sheet data. Terminating the script."
+      return 0
 
-  print "Done editing document. Saving the changes to file."
+    response = raw_input("Changes written to workbook. Would you like to edit another sheet? Y/N")
+    response = response.strip()
+    if (response== "Y" or response=="y"):
+      readNextSheet = True
+    elif (response=="N" or response=="n"):
+      readNextSheet = False
+    else:
+      print "Error: unexpected response. Proceeding to saving the workbook."
+
+  print "Done editing the workbook. Saving the changes to file."
   complete = savefile()
   if (1 != complete):
     print "Error: failed to write data."
@@ -126,6 +152,7 @@ def fileread():
        except:
          print "Could not find the requested file. Would you like to try again?"
          response = raw_input("(Y/n)")
+         response = response.strip()
          if (response == "Y" or response == "y"): 
            end = False
          else:
@@ -137,7 +164,7 @@ def fileread():
 
 def sheetread():
   # ---- Reads the excel book to expose sheets ----
-  global excelSheet, excelBook, fileName
+  global excelSheet, excelBook, fileName, excelSheetInformation
   sheetFound = False
   while (sheetFound == False):     
     print "----------------------------------"
@@ -173,6 +200,7 @@ def sheetread():
       sheetFound = True
       return 0
 
+  excelSheetInformation = {'sheetName':excelSheet.name,'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'heading':{'rownum':0,'content':" "}}
   return 1
 
 
@@ -281,6 +309,7 @@ excelrefine()
     print output
     print "----------------------------------------------------------------------------------------------"    
     response = raw_input("Enter (c) if these are the correct headings. Enter (n) to inspect the next rows. Or enter (x) or Ctrl+c to halt the program." )
+    response = response.strip()
     if ( response == "n" or response == "N"):
       headingsFound = False
       count += 1
@@ -297,7 +326,19 @@ excelrefine()
   return 1
   
 
+def savesheet():
+  global excelBook, excelSheet, excelSheetInformation
+  
+  styleNumber = xlwt.easyxf('font: name Times New Roman, color-index red, bold on', num_format_str='#,##0.00')
+  styleDate = xlwt.easyxf(num_format_str='D-MMM-YY')
+  styleText = xlwt.easyxf('font: name Times New Roman, color-index black, bold off')
+  excelSheetInformation = {'sheetName':excelSheet.name,'rowRange':excelSheet.nrows,'colRange':excelSheet.ncols,'heading':{'rownum':0,'content':" "}}
+
+  return 1
+
+
 def savefile():
+<<<<<<< HEAD
   global fileName, excelBook, excelSheet, excelSheetInformation
   """
   # ---- Reserve-Code ---->>
@@ -332,6 +373,12 @@ def savefile():
 """
 =======
 """  
+=======
+  global fileName, excelBook
+  _fileName = fileName.split(".")
+  fileName = _fileName[0]+"_save"+"."+_fileName[1]
+  excelBook.save(fileName)
+>>>>>>> excelrefine
   return 1
 
 
@@ -450,5 +497,11 @@ def sum():
 
   return 1
 
+<<<<<<< HEAD
 excelrefine()
+>>>>>>> excelrefine
+=======
+run = excelrefine()
+if (1 != run):
+  print "Error: failed to run. Terminating the script."
 >>>>>>> excelrefine
