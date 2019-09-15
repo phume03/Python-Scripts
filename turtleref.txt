@@ -1,3 +1,5 @@
+// Glad you chose to read my reference. All this information can also be found in the python help.
+
 Move and Draw
 -------------
 forward() | fd()

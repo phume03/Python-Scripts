@@ -1,8 +1,9 @@
 import turtle
 import math
 
-global directions
+global directions, step_divisions
 directions = ["E","S","W","N"] # offset by 90 from north, N
+step_divisions = 10
 window = turtle.Screen()
 window.title("Basic Lines Function")
 window.setup(width=300, height=300, startx=None, starty=None)
@@ -31,7 +32,6 @@ def drawAxis(pen):
 def basicLines(pen):
   width = pen.window_width()
   height = pen.window_height()
-  step_divisions = 10
   lines = width/step_divisions
   degree_step = int(90/lines)
   height_step = height/lines
