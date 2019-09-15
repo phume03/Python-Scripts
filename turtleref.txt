@@ -119,6 +119,7 @@ Settings and Special Methods
 ----------------------------
 mode()
 colormode()
+pencolor(r,g,b)
 getcanvas()
 getshapes()
 register_shapes()
