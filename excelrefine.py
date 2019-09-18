@@ -248,8 +248,9 @@ def sheetdata():
   excelSheetInformation['output'] = output
   return 1
 
-excelRefine()
-
+run = excelrefine()
+if (1 != run):
+  print "Error: failed to run. Terminating the script."
 
 ## ================================================================
 ## ================================================================
@@ -592,44 +593,4 @@ def average():
 def sum():
 
   return 1
-
-excelrefine()
-
-
-run = excelrefine()
-if (1 != run):
-  print "Error: failed to run. Terminating the script."
-
-# -------------------------------------------------------------------------->>
-"""    
-  #Next we want to enter the column headings to filter
-  
-  #print Current
-
-  #Now that we have the excel document that we need. We must ask for the student names from the user.
-  numStudents = raw_input("How many students do you need information for? ")
-  numStudents = int(numStudents)
-
-  #Next we must create an array in which to store the student names.
-  #Then prompt the user for the student id because it is impossible to make a mistake with this piece of information.
-  counter = 0
-  names = []
-  IDs = [] 
-  print "\nPlease append the student information first."
-  print "--------------------------------------------"
-  while counter != numStudents:
-      print "\nPlease enter the student id number of student ", counter+1,": "
-      #Counter is useful for the user to make sure they are not inputing the wrong information at any given time.
-      studentID = raw_input()
-      studentName = raw_input("Please enter the student's first name: ")
-      #Store information
-      names.append(studentName)
-      IDs.append(studentID)
-      
-      counter +=1
-  
-  #Next we have to prompt the user for the information which they to filter from the old excel sheet.
-"""
-
-
 
