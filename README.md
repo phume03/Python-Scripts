@@ -16,6 +16,8 @@
 
 * turtles - playing with python turtle graphics
 
+* python machine learning - playing with python AI/machine learning tools. Algorithms in this file are taken directly from the machine learning tutorial found in the pdf in this repository. The original source of the document is [Digital Ocean] (http://assets.digitalocean.com/books/python/machine-learning-projects-python.pdf).
+
 
 ## Useful Notes
 [Data Input] This is carried out using the xlrd package found on the python package index.
@@ -36,15 +38,34 @@ Some of the dependent modules have been provided in the directory *'/dependencie
 ## Use Instructions
 The script requires python2.X and has not been upgraded for use on later versions of python. These are linux/unix install instructions.
 
-###Python 2.x
+### Python 2.x (required for most scripts)
 <em>sudo apt-get install python2.x</em>
 
-### Pip (required)
+*Note:* that pip3 will require Python 3.4.
+
+### Numpy, Scipy, Scikit-learn
+<em>sudo apt-get install python-numpy python-scipy python-scikits-learn</em>
+
+The above install can be substituted with the pip installation especially as that install could isolate your packages to an earlier version of python e.g. 2.X versus the one on which tensorflow will run.
+
+### Pip (required to install packages)
 <em>sudo apt-get install pip</em>
 
-#### XLRD (required)
+Remember our caveat from numpy, scipy, and scikit-learn - the substitution code is as follows:
+
+<em>sudo pip install sklearn numpy scipy</em>
+
+*Note:*  that tensorflow you will require pip3.
+
+#### XLRD (required for excel refine)
 <em>sudo pip install xlrd</em>
 
-#### XWLT (required)
+#### XWLT (required for excel refine)
 <em>sudo pip install xlwt</em>
 
+#### Tensorflow
+<em>sudo pip install tensorflow</em>
+
+---
+
+You may wish to use other python tools to perform some of the operations completed by my scripts. Feel free to do further research on python and download, install, and employ the necessary tools. You may find this more rewarding than doing things exactly as I have.
