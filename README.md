@@ -16,7 +16,9 @@
 
 * turtles - playing with python turtle graphics
 
-* python machine learning - playing with python AI/machine learning tools. Algorithms in this file are taken directly from the machine learning tutorial found in the pdf in this repository. The original source of the document is [Digital Ocean] (http://assets.digitalocean.com/books/python/machine-learning-projects-python.pdf).
+* python machine learning - playing with python AI/machine learning tools. Algorithms in this file are taken directly from the machine learning tutorial found in the pdf in this repository. The original source of the document is [Digital Ocean] (http://assets.digitalocean.com/books/python/machine-learning-projects-python.pdf). If you have a vested interest in Machine Learning, continue and learn from experts at [Facebook](https://engineering.fb.com/ai-research/ai-revealed/).
+
+There is a missing link for extra images outside of the mnist database to test our database on. After doing a bit of research online, I found the following [website](https://www.nist.gov/services-resources/software/public-domain-ocr) to be informative, and [this other one] (https://lionbridge.ai/datasets/15-best-ocr-handwriting-datasets/) to contain a broad sample. I also found a different [tutorial] (http://mxnet.incubator.apache.org/test/versions/0.10/tutorials/python/mnist.html) to help you on your journey of discovery.
 
 
 ## Useful Notes
