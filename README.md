@@ -43,30 +43,18 @@ The script requires python2.X and has not been upgraded for use on later version
 ### Python 2.x (required for most scripts)
 <em>sudo apt-get install python2.x</em>
 
-*Note:* that pip3 will require Python 3.4.
+*Note:* that pip3 will require Python 3.4 and above.
 
-### Numpy, Scipy, Scikit-learn
-<em>sudo apt-get install python-numpy python-scipy python-scikits-learn</em>
+### Python 3.4
+<em>sudo apt-get update</em>
 
-The above install can be substituted with the pip installation especially as that install could isolate your packages to an earlier version of python e.g. 2.X versus the one on which tensorflow will run.
+<em>sudo apt-get install python3.4 python3.4-doc python3.4-dev python3.4-examples python3.4-venv</em>
 
-### Pip (required to install packages)
-<em>sudo apt-get install pip</em>
+### Python Dependencies e.g PIP (required to install and run other packages)
+<em>sudo apt-get install python3-pip python3-wheel</em>
 
-Remember our caveat from numpy, scipy, and scikit-learn - the substitution code is as follows:
-
-<em>sudo pip install sklearn numpy scipy</em>
-
-*Note:*  that tensorflow you will require pip3.
-
-#### XLRD (required for excel refine)
-<em>sudo pip install xlrd</em>
-
-#### XWLT (required for excel refine)
-<em>sudo pip install xlwt</em>
-
-#### Tensorflow
-<em>sudo pip install tensorflow</em>
+### Python Packages: XLRD, XWLT, Numpy, Scipy, Scikit-learn
+<em>sudo pip3 install numpy scipy scikits-learn tensorflow xlrd xlwt gym opencv-python</em>
 
 ---
 
