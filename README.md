@@ -41,21 +41,41 @@ Some of the dependent modules have been provided in the directory *'/dependencie
 The script requires python2.X and has not been upgraded for use on later versions of python. These are linux/unix install instructions.
 
 ### Python 2.x (required for most scripts)
-<em>sudo apt-get install python2.x</em>
+
+    sudo apt-get install python2.x
 
 *Note:* that pip3 will require Python 3.4 and above.
 
-### Python 3.4
-<em>sudo apt-get update</em>
+### Python 3.5
+    sudo apt-get update
 
-<em>sudo apt-get install python3.4 python3.4-doc python3.4-dev python3.4-examples python3.4-venv</em>
+    sudo apt-get install python3.5 python3.5-dev python3.5-doc python3.5-examples python3.5-venv
+
+*Note:* python3.5 is required by some packages.
 
 ### Python Dependencies e.g PIP (required to install and run other packages)
-<em>sudo apt-get install python3-pip python3-wheel</em>
+    sudo apt-get install python3-pip python3-wheel python-pil
 
 ### Python Packages: XLRD, XWLT, Numpy, Scipy, Scikit-learn
-<em>sudo pip3 install numpy scipy scikits-learn tensorflow xlrd xlwt gym opencv-python</em>
+    sudo pip3 install --upgrade pip
 
----
+Confirm that the right version of pip has been installed, and it is attached or pointing to the python3.5 (or later) interpreter and not any other version of python, by running the following command:
+
+    sudo pip3 -V 
+
+This matters because tensorflow, for example, will not run on any [version of pip lower than 19.0](https://www.tensorflow.org/install). If all is inorder then you may install the needed packages as follows:
+
+    sudo pip3 install numpy scipy scikits-learn tensorflow tensorflow-cpu tensorflow-plot tensorflow-datasets xlrd xlwt gym opencv-python
+
+OR
+
+    sudo python3.5 -m pip install numpy scipy scikits-learn tensorflow tensorflow-cpu tensorflow-plot tensorflow-datasets xlrd xlwt gym opencv-python
+
+Remember to check the project dependencies. Scripts with missing dependencies will break, so pay attention to the log message, and resolve it accordingly. For example, on testing the gym package library, I learned that some environments do  not come installed with the default gym package. So, I had to resolve them with the following code:
+
+    sudo pip3 install gym[atari]
+
+
+----
 
 You may wish to use other python tools to perform some of the operations completed by my scripts. Feel free to do further research on python and download, install, and employ the necessary tools. You may find this more rewarding than doing things exactly as I have.
