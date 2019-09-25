@@ -6,6 +6,8 @@
 import gym
 import random
 global g_num
+num_episodes = 10
+
 def game(x):
   # == Create Game Environment ==
   env = ""
@@ -13,6 +15,7 @@ def game(x):
     env = gym.make('CartPole-v0')
     pass
   elif x==5:
+    random.seed(0)
     env = gym.make('SpaceInvaders-v0')
     pass
   else:
@@ -25,7 +28,7 @@ def game(x):
 def loop(x, env): 
   if x==1:
     #
-    for i_episode in range(20):
+    for i_episode in range(num_episodes):
       observation = env.reset()
       for t in range(100):
         env.render()
@@ -40,19 +43,25 @@ def loop(x, env):
     env.close()
     pass
   elif x==5:
-    # 
-    observation = env.reset()
-    episode_reward = 0
-    while True:
-      env.render()
-      action = env.action_space.sample()
-      observation, reward, done, info = env.step(action)
-      episode_reward += reward
-      if done:
-        print('Reward: %s' % episode_reward)
-        break 
-      pass      
+    #
+    env.seed(0)
+    rewards = []
+    for i_episode in range(num_episodes):
+      observation = env.reset()
+      episode_reward = 0
+      while True:
+        env.render()
+        action = env.action_space.sample()
+        observation, reward, done, info = env.step(action)
+        episode_reward += reward
+        if done:
+          print('Reward: %s' % episode_reward)
+          rewards.append(episode_reward)
+          break 
+        pass      
+      pass
     env.close()
+    print('Average reward: %.2f' % (sum(rewards) / len(rewards)))
     pass
   else:
     # 2, 3, 4
@@ -65,9 +74,7 @@ def main(x):
   loop(x, env)
   return None
 
-g_num=5
-main(g_num)
-"""
-if __name__ == '__main__':
-  main()
-"""
+if __name__=='__main__':
+  g_num=5
+  main(g_num)
+  pass
