@@ -1,7 +1,25 @@
 #! /usr/lib/env python3.5
 """
- ML: Space Invaders Bot
- Modified the introduction to gym script
+ Machine Learning (ML): the gym package contains a number of game environments. 
+ These environments or games are the classic games that were created by the
+ first programmers on the first computers. This script, in separate parts,
+ initiates a gaming environment, and shows us how to use tools built into the
+ gym package to read the gaming environment at a particular point in time (also
+ known as a state - Theory of Computation). 
+
+ CartPole Bot: reads the environment showing us the basic metrics produced
+ Space Invaders Bot: reads the environment and starts to manipulate some metrics
+ for our benefit.
+ Frozen Lake Bot: advancing our understanding of the first two bots above, in 
+ what is known as reinforcement learning. That is, environments change when 
+ these change, data is produced. The parent field is control theory - which 
+ proposes controlling dynamic systems. An application of control theory is self
+ driving cars, the road in the immediate periphery of the AI is an environment.
+ Whether the car moves or other objects move, the AI should read the environment
+ before it can react to it. Instead of removing the obstacle, the AI in this 
+ example, will most likely move itself. This is a summary of the introduction 
+ to an essay on "Reinforcement Learning" by Mark Drake.
+ 
 """
 import gym
 import random
