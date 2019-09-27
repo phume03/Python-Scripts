@@ -50,7 +50,7 @@ def game(x):
   # == Create Game Environment ==
   random.seed(0)
   np.random.seed(0)
-  tf.compat.v1.set_random_seed(0)
+  tf.set_random_seed(0)
   env = ""
   if x==1:
     env = gym.make('CartPole-v0')
@@ -100,11 +100,11 @@ def loop(x, env):
     # print("Deep Frozen Lake")
     rewards = []
     n_obs, n_actions = env.observation_space.n, env.action_space.n
-    obs_t_ph = tf.compat.v1.placeholder(shape=[1, n_obs], dtype=tf.float32)
-    obs_tp1_ph = tf.compat.v1.placeholder(shape=[1, n_obs], dtype=tf.float32)
-    act_ph = tf.compat.v1.placeholder(tf.int32, shape=())
-    rew_ph = tf.compat.v1.placeholder(shape=(), dtype=tf.float32)
-    q_target_ph = tf.compat.v1.placeholder(shape=[1, n_actions], dtype=tf.float32)
+    obs_t_ph = tf.placeholder(shape=[1, n_obs], dtype=tf.float32)
+    obs_tp1_ph = tf.placeholder(shape=[1, n_obs], dtype=tf.float32)
+    act_ph = tf.placeholder(tf.int32, shape=())
+    rew_ph = tf.placeholder(shape=(), dtype=tf.float32)
+    q_target_ph = tf.placeholder(shape=[1, n_actions], dtype=tf.float32)
 
     W = tf.Variable(tf.random.uniform([n_obs, n_actions], 0, 0.01))
     q_current = tf.matmul(obs_t_ph, W)
@@ -116,12 +116,12 @@ def loop(x, env):
     error = tf.reduce_sum(tf.square(q_target_sa - q_current_sa))
     pred_act_ph = tf.argmax(q_current, 1)
 
-    trainer = tf.compat.v1.train.GradientDescentOptimizer(learning_rate=learning_rate)
+    trainer = tf.train.GradientDescentOptimizer(learning_rate=learning_rate)
     update_model = trainer.minimize(error)
 
     # Q = np.zeros((env.observation_space.n, env.action_space.n))
-    with tf.compat.v1.Session() as session:
-      session.run(tf.compat.v1.global_variables_initializer())
+    with tf.Session() as session:
+      session.run(tf.global_variables_initializer())
       for episode in range(1, num_episodes+1):
         obs_t = env.reset()
         episode_reward = 0
@@ -281,7 +281,7 @@ def main(x):
   return None
 
 if __name__=='__main__':
-  g_num=4
+  g_num=3
   seed = True
   main(g_num)
   pass
