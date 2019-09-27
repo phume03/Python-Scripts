@@ -20,8 +20,10 @@
  the AI in this example, will most likely move itself. This is a summary of 
  the introduction to an essay on "Reinforcement Learning" by Mark Drake.
  Ms Pacman: Deep Reinforcement Learning.
-  
+ Hopper: Method of Least Squares/Regression Analysis
 """
+from typing import Tuple
+from typing import Callable
 from typing import List
 import gym
 import numpy as np
@@ -29,19 +31,20 @@ import random
 import tensorflow as tf
 
 global g_num, seed
-num_episodes = 4000
-discount_factor = 0.99
-learning_rate = 0.15
+num_episodes = 5000
+discount_factor = 0.85
+learning_rate = 0.9
+w_lr = 0.5
 report_interval = 500
 exploration_probability = lambda episode: 50. / (episode + 10)
 report = '100-ep Average: %.2f . Best 100-ep Average: %.2f . Average: %.2f (Episode %d)'
 seed = False
 
-def one_hot(i: int, n: int) -> np.array:
-  """ 
-  Implements one-hot encoding by selecting the i-th standard basis vector. 
-  """
-  return np.identity(n)[i].reshape((1,-1))
+def initialize(shape: Tuple):
+  """ Initialize Model """
+  W = np.random.normal(0.0, 0.1, shape)
+  Q = makeQ(W)
+  return W, Q
 
 def game(x):
   # == Create Game Environment ==
@@ -179,21 +182,32 @@ def loop(x, env):
     # print('Hopper-v0')
     # print('Least Squares Frozen Lake')
     rewards = []
-    Q = np.zeros((env.observation_space.n, env.action_space.n))
+    n_obs, n_actions = env.observation_space.n, env.action_space.n
+    W, Q = initialize((n_obs, n_actions))
+    states, labels = [], []
     for episode in range(1, num_episodes+1):
-      current_state = env.reset()
+      if len(states) >= 10000:
+        states, labels = [], []
+        pass
+      state = one_hot(env.reset(), n_obs)
       episode_reward = 0
       while True:
-        noise = np.random.random((1, env.action_space.n)) / (episode**2.)
+        states.append(state)
+        noise = np.random.random((1, n_actions)) / episode
         #env.render()
-        action = np.argmax(Q[current_state, :] + noise)
-        next_state, reward, done, info = env.step(action)
-        Qtarget = reward + discount_factor * np.max(Q[next_state, :])
-        Q[current_state, action] = (1-learning_rate) * Q[current_state, action] + learning_rate * Qtarget
+        action = np.argmax(Q(state) + noise)
+        state2, reward, done, info = env.step(action)
+        state2 = one_hot(state2, n_obs)
+        Qtarget = reward + discount_factor * np.max(Q(state2))
+        label = Q(state)
+        label[action] = (1-learning_rate) * label[action] + learning_rate * Qtarget
+        labels.append(label)
         episode_reward += reward
-        current_state = next_state
+        state = state2
+        if len(states) % 10==0:
+          W, Q = train(np.array(states), np.array(labels), W)
+          pass
         if done:
-          # print('Reward: %s' % episode_reward)
           rewards.append(episode_reward)
           if episode % report_interval == 0:
             print_report(rewards, episode)
@@ -225,10 +239,32 @@ def loop(x, env):
     print('Average reward: %.2f' % (sum(rewards) / len(rewards)))
     pass
   else:
-    # 6, 3, 4
+    # 6
     pass
 
   return None
+
+def makeQ(model: np.array) -> Callable[[np.array], np.array]:
+  """
+  Returns a Q-function, which takes state -> distribution over actions.
+  """
+  return lambda X: X.dot(model)
+
+def one_hot(i: int, n: int) -> np.array:
+  """ 
+  Implements one-hot encoding by selecting the i-th standard basis vector. 
+  """
+  return np.identity(n)[i]
+
+def train(X: np.array, y: np.array, W: np.array) -> Tuple[np.array, Callable]:
+  """
+  Train the model, using the solution to ridge regression.
+  """
+  I = np.eye(X.shape[1])
+  newW = np.linalg.inv(X.T.dot(X) + 10e-4 * I).dot(X.T.dot(y))
+  W = w_lr * newW + (1 - w_lr) * W
+  Q = makeQ(W)
+  return W, Q
 
 def print_report(rewards: List, episode: int):
   """Print rewards report for current episode
@@ -245,7 +281,7 @@ def main(x):
   return None
 
 if __name__=='__main__':
-  g_num=2
+  g_num=4
   seed = True
   main(g_num)
   pass
