@@ -87,7 +87,7 @@ def loop(x, env):
         #env.render()
         action = np.argmax(Q[current_state, :] + noise)
         next_state, reward, done, info = env.step(action)
-        Qtarget = reward + discount_factor + np.max(Q[next_state, :])
+        Qtarget = reward + discount_factor * np.max(Q[next_state, :])
         Q[current_state, action] = (1-learning_rate) * Q[current_state, action] + learning_rate * Qtarget
         episode_reward += reward
         current_state = next_state

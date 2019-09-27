@@ -12,27 +12,21 @@
 
 * sorting algorithms - various sorting algorithms implemented in python.
 
-* excel refine - my brain child from college. A simple python script to automate performing specific edits on an excel file, using simple data flow algorithms. I wrote the code so that you do not have to. Contributions and user feedback are welcome! I strongly advise that you read your excel file before using this script.
+* excel refine - my brain child from college. A simple python script to automate performing specific edits on an excel file, using simple data flow algorithms. I wrote the code so that you do not have to. Contributions and user feedback are welcome! I strongly advise that you read your excel file before using this script. Data input is performed using the xlrd package found in the python package index, and data output is performed using the xlwt package also found in the python package index.
 
 * turtles - playing with python turtle graphics
 
-* python machine learning - playing with python AI/machine learning tools. Algorithms in this file are taken directly from the machine learning tutorial found in the pdf in this repository. The original source of the document is [Digital Ocean] (http://assets.digitalocean.com/books/python/machine-learning-projects-python.pdf). If you have a vested interest in Machine Learning, continue and learn from experts at [Facebook](https://engineering.fb.com/ai-research/ai-revealed/).
+* python machine learning - playing with python AI/machine learning tools. Algorithms in this file are taken directly from the machine learning tutorial found in the pdf in this repository, also found on [Digital Ocean] (http://assets.digitalocean.com/books/python/machine-learning-projects-python.pdf). If you have a vested interest in Machine Learning, continue and learn from experts at [Facebook](https://engineering.fb.com/ai-research/ai-revealed/) and [other independent scientists](http://alvinwan.com/).
 
-There is a missing link for extra images outside of the mnist database to test our database on. After doing a bit of research online, I found the following [website](https://www.nist.gov/services-resources/software/public-domain-ocr) to be informative, and [this other one] (https://lionbridge.ai/datasets/15-best-ocr-handwriting-datasets/) to contain a broad sample. I also found a different [tutorial] (http://mxnet.incubator.apache.org/test/versions/0.10/tutorials/python/mnist.html) to help you on your journey of discovery.
+There is a missing link for extra images outside of the mnist database to test our database on. After doing a bit of research online, I found the following [NIST](https://www.nist.gov/services-resources/software/public-domain-ocr) website to be informative, and this other one by [lionbridge] (https://lionbridge.ai/datasets/15-best-ocr-handwriting-datasets/) to contain a broad sample. I also found a different tutorial on [MXNET] (http://mxnet.incubator.apache.org/test/versions/0.10/tutorials/python/mnist.html) to help you on your journey of discovery.
 
 
 ## Useful Notes
-[Data Input] This is carried out using the xlrd package found on the python package index.
-
-[Data Output] This is carried out using the xlwt package found on the python package index.
-
-
 [Official Python Documentation] (https://www.python.org/doc/), here you will find useful resources for using python, including an introduction to OOP python.
 
 [Python Package Index] (https://pypi.python.org/pypi), here you will find an array of packages to use with your projects. xlwt and xlrd packages can be downloaded from here.
 
 [OS Module] (https://docs.python.org/2/library/os.path.html), follow this link to learn more about the OS module.
-
 
 Some of the dependent modules have been provided in the directory *'/dependencies'*. However, I suggest that you follow the **python package index** above to find the documentation for the modules, and updated versions of the modules. The *'test files'* provided were randomly generated, please do not expect them to be accurate e.g. if Jane is listed as a male.  Generate your own *'test files'* or simply use the file you actually need to edit.
 
