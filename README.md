@@ -16,10 +16,6 @@
 
 * turtles - playing with python turtle graphics
 
-* python machine learning - playing with python AI/machine learning tools. Algorithms in this file are taken directly from the machine learning tutorial found in the pdf in this repository, also found on [Digital Ocean] (http://assets.digitalocean.com/books/python/machine-learning-projects-python.pdf). If you have a vested interest in Machine Learning, continue and learn from experts at [Facebook](https://engineering.fb.com/ai-research/ai-revealed/) and [other independent scientists](http://alvinwan.com/).
-
-There is a missing link for extra images outside of the mnist database to test our database on. After doing a bit of research online, I found the following [NIST](https://www.nist.gov/services-resources/software/public-domain-ocr) website to be informative, and this other one by [lionbridge] (https://lionbridge.ai/datasets/15-best-ocr-handwriting-datasets/) to contain a broad sample. I also found a different tutorial on [MXNET] (http://mxnet.incubator.apache.org/test/versions/0.10/tutorials/python/mnist.html) to help you on your journey of discovery.
-
 
 ## Useful Notes
 [Official Python Documentation] (https://www.python.org/doc/), here you will find useful resources for using python, including an introduction to OOP python.
@@ -50,25 +46,22 @@ The script requires python2.X and has not been upgraded for use on later version
 ### Python Dependencies e.g PIP (required to install and run other packages)
     sudo apt-get install python3-pip python3-wheel python-pil
 
-### Python Packages: XLRD, XWLT, Numpy, Scipy, Scikit-learn
+### Python Packages: XLRD, XWLT
     sudo pip3 install --upgrade pip
 
 Confirm that the right version of pip has been installed, and it is attached or pointing to the python3.5 (or later) interpreter and not any other version of python, by running the following command:
 
     sudo pip3 -V 
 
-This matters because tensorflow, for example, will not run on any [version of pip lower than 19.0](https://www.tensorflow.org/install). If all is inorder then you may install the needed packages as follows:
+This matters because some packages will not run on a older versions of pip.
 
-    sudo pip3 install numpy scipy scikits-learn tensorflow tensorflow-cpu tensorflow-plot tensorflow-datasets xlrd xlwt gym opencv-python
+    sudo pip3 install xlrd xlwt 
 
 OR
 
-    sudo python3.5 -m pip install numpy scipy scikits-learn tensorflow tensorflow-cpu tensorflow-plot tensorflow-datasets xlrd xlwt gym opencv-python
+    sudo python3.5 -m pip install xlrd xlwt 
 
-Remember to check the project dependencies. Scripts with missing dependencies will break, so pay attention to the log message, and resolve it accordingly. For example, on testing the gym package library, I learned that some environments do  not come installed with the default gym package. So, I had to resolve them with the following code:
-
-    sudo pip3 install gym[atari]
-
+Remember to check the project dependencies. Scripts with missing dependencies will break, so pay attention to the log message, and resolve it accordingly.
 
 ----
 
