@@ -108,10 +108,69 @@ Once you have appreciated all of that, run some of my scripts to see what I was 
 
 #### Miscellenous Turtle Scripts #### 
 
+#### Turtle Cheat Sheet ####
 
-### Turtle Cheat Sheet ###
+I am glad that you chose to read my reference. All this information can also be found in the [python help](https://docs.python.org/3.8/library/turtle.html#turtle.color).
 
-// Glad you chose to read my reference. All this information can also be found in the python help.
+To work with turtles one has to import the module as follows:
+
+````
+from turtle import *
+````
+
+
+###### Turtle World/Canvas ######
+
+A turtle is **like** a pen. To use a pen one needs a canvas, we call this a world in CS. So, to begin one creates a world like so:
+
+````
+earth = turtle.Screen()
+````
+
+Now your turtle can run around and "paint the world" as you see fit - moving in straight lines, squiggly lines, curvy lines, etc to create a world that suites your imagination.
+
+Methods Specific to Screen
+--------------------------
+bye()
+exitonclick()
+setup()
+title()
+
+Window Control
+--------------
+bgcolor()
+bgpic()
+clear() | clearscreen()
+reset() | resetscreen()
+screensize()
+setworldcoordinates()
+
+Using Screen Events
+-------------------
+listen()
+onkey()
+onclick() | onscreenclick()
+ontimer()
+
+Settings and Special Methods
+----------------------------
+mode()
+colormode()
+pencolor(r,g,b)
+getcanvas()
+getshapes()
+register_shapes()
+turtles()
+window_height()
+window_width()
+
+Animation Control
+-----------------
+delay()
+tracer()
+update()
+
+###### Turtle (Pen) ######
 
 Move and Draw
 -------------
@@ -208,46 +267,6 @@ tracer()
 window_width()
 window_height()
 
-Window Control
---------------
-bgcolor()
-bgpic()
-clear() | clearscreen()
-reset() | resetscreen()
-screensize()
-setworldcoordinates()
-
-Animation Control
------------------
-delay()
-tracer()
-update()
-
-Using Screen Events
--------------------
-listen()
-onkey()
-onclick() | onscreenclick()
-ontimer()
-
-Settings and Special Methods
-----------------------------
-mode()
-colormode()
-pencolor(r,g,b)
-getcanvas()
-getshapes()
-register_shapes()
-turtles()
-window_height()
-window_width()
-
-Methods Specific to Screen
---------------------------
-bye()
-exitonclick()
-setup()
-title()
 
 ## Useful Notes ##
 [Official Python Documentation] (https://www.python.org/doc/), here you will find useful resources for using python, including an introduction to OOP python.

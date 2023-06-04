@@ -2,18 +2,68 @@ import turtle
 import math
 
 print("""Coordinate Geometry: Parabolic Curve""")
-window = turtle.Screen()
-window.title("Parabolic Curve")
-window.setup(width=300, height=300, startx=None, starty=None)
-window.mode('logo')
+jupiter = turtle.Screen()
+jupiter.title("Parabolic Curve")
+jupiter.setup(width=300, height=300, startx=None, starty=None)
+jupiter.mode('logo')
+tics = 11
+step_size = 20
 
+# Create a turtle
+tataruga = turtle.Turtle()
+tataruga.hideturtle()
+tataruga.color("black")
+#tataruga.delay(5)
 
+# Draw Quadrant positive-x positive-y
+for tic in range(0, tics):
+    xA = 0
+    yA = (10 - tic) * step_size
+    xB = tic * step_size
+    yB = 0
+    tataruga.penup()
+    tataruga.goto(xA, yA)
+    tataruga.pendown()
+    tataruga.goto(xB, yB)
+ 
+# Draw Quadrant positive-x negative-y
+for tic in range(0, tics):
+    xA = (10 - tic) * step_size
+    yA = 0
+    xB = 0
+    yB = tic * 20 * - 1
+    tataruga.penup()
+    tataruga.goto(xA, yA)
+    tataruga.pendown()
+    tataruga.goto(xB, yB)
+ 
+# Draw Quadrant negative-x negative-y
+for tic in range(0, tics):
+    xA = 0
+    yA = (10 - tic) * 20 * -1
+    xB = tic * 20 * -1
+    yB = 0
+    tataruga.penup()
+    tataruga.goto(xA, yA)
+    tataruga.pendown()
+    tataruga.goto(xB, yB)
+
+# Draw Quadrant negative-x positive-y 
+for tic in range(0, tics):
+    xA = (10 - tic) * 20 * -1
+    yA = 0
+    xB = 0
+    yB = tic * 20
+    tataruga.penup()
+    tataruga.goto(xA, yA)
+    tataruga.pendown()
+    tataruga.goto(xB, yB)
+
+jupiter.exitonclick()
+
+"""
 global directions, step_divisions
 directions = ["E","S","W","N"] # offset by 90 from north, N
-step_divisions = 10
-
-turtle.hideturtle()
-#window.exitonclick()
 
 def drawAxis(pen):
   width = pen.window_width()
@@ -79,7 +129,5 @@ def basicLines(pen):
       pass
     pass
   return None
+"""
 
-drawAxis(turtle)
-#basicLines(turtle)
-window.exitonclick()
