@@ -27,7 +27,7 @@ Some guy blogged it well [here](https://mathcraft.wonderhowto.com/how-to/create-
 Below are picture instructions on the construction of parabolic curves, I hope you appreciate them.
 
 1. Start with a graph of the cartesian grid, choosing one quadrant (positive x and y) is fine. 
-![Cartesian Grid](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps01.jpg "Start/Step 1" =150x100) 
+![Cartesian Grid](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps01.jpg "Start/Step 1") 
 
 2. Draw a single straight line from the point x=0 and y=max to a single point x=step-size and y=0. 
 ![Step 02](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps02.jpg "Step 2")
