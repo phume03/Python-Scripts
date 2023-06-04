@@ -26,35 +26,50 @@ Some guy blogged it well [here](https://mathcraft.wonderhowto.com/how-to/create-
 
 Below are picture instructions on the construction of parabolic curves, I hope you appreciate them.
 
-1. Start with a graph of the cartesian grid, choosing one quadrant (positive x and y) is fine. ![Cartesian Grid](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps01.jpg "Start/Step 1")
+1. Start with a graph of the cartesian grid, choosing one quadrant (positive x and y) is fine. 
+![Cartesian Grid](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps01.jpg "Start/Step 1" =150x100) 
 
-2. Draw a single straight line from the point x=0 and y=max to a single point x=step-size and y=0. ![Step 02](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps02.jpg "Step 2")
+2. Draw a single straight line from the point x=0 and y=max to a single point x=step-size and y=0. 
+![Step 02](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps02.jpg "Step 2")
 
-3. Draw the next **straight line** (important) from the same origin point to a single point x=(step-size x 2) and y=0. ![Step 03](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps03.jpg "Step 3")
+3. Draw the next **straight line** (important) from the same origin point to a single point x=(step-size x 2) and y=0. 
+![Step 03](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps03.jpg "Step 3")
 
-4. And the next (line) increasing the destination x value by a single unit of the step size as shown, until your destination point is x=max and y=0. Then, start the entire process again from x=max and y=0 to points along a line x=0, or the positive y-axis. ![Step 04](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps04.jpg "Step 4")
+4. And the next (line) increasing the destination x value by a single unit of the step size as shown, until your destination point is x=max and y=0. Then, start the entire process again from x=max and y=0 to points along a line x=0, or the positive y-axis. 
+![Step 04](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps04.jpg "Step 4")
 
-5. For now, appreciate what you have done in these first few steps. Then think about how it would look with a bigger maximum value on the x and y axis, a smaller step-size, or both a bigger cartesian graph and smaller step sizes. Try it, and see if any of your attemps look like the picture in this step. ![Step 05](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps05.jpg "Step 5")
+5. For now, appreciate what you have done in these first few steps. Then think about how it would look with a bigger maximum value on the x and y axis, a smaller step-size, or both a bigger cartesian graph and smaller step sizes. Try it, and see if any of your attemps look like the picture in this step. 
+![Step 05](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps05.jpg "Step 5")
 
-6. Now, imagine extending your graph or grid to the other three quadrants, or negative x and y axis. What would your artwork look like if you repeated the steps above? See the following picture for a teaser ![Teaser All Quadrants](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps06.jpg "Teaser All Quadrants")
+6. Now, imagine extending your graph or grid to the other three quadrants, or negative x and y axis. What would your artwork look like if you repeated the steps above? See the following picture for a teaser. 
+![Teaser All Quadrants](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps06.jpg "Teaser All Quadrants")
 
-7. Despite having thought about this quite a bit, I had never thought of the following, what if you drew the axis, instead of at right-angles to each other, at some acute angle, and then joined the two sides on the opposite ends of the apex/vertex created by the joined edges with another straight-line. For aesthetics, aim for a line that is an equal length to the other two edges/lines to make an equilateral triangle. ![Equilateral Triangle](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps06b.jpg "Equilateral Triangle")
+7. Despite having thought about this quite a bit, I had never thought of the following, what if you drew the axis, instead of at right-angles to each other, at some acute angle, and then joined the two sides on the opposite ends of the apex/vertex created by the joined edges with another straight-line. For aesthetics, aim for a line that is an equal length to the other two edges/lines to make an equilateral triangle. 
+![Equilateral Triangle](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps06b.jpg "Equilateral Triangle")
 
-8. Then, repeat the steps as before. ![Cool Geometric Shape](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps06c.jpg "Cool Geometric Shape")
+8. Then, repeat the steps as before. 
+![Cool Geometric Shape](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps06c.jpg "Cool Geometric Shape")
 
-9. Can you see a familiar shape? ![Cool Geometric Shape Highlighted](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps06d.jpg "Highlighted Geometric Shape")
+9. Can you see a familiar shape? 
+![Cool Geometric Shape Highlighted](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps06d.jpg "Highlighted Geometric Shape")
 
-10. If you go over what you just learned with different colors, you can get some interesting things to look at (color always dazzles). ![Colored](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.positive quadrants.jpg "Colored")
+10. If you go over what you just learned with different colors, you can get some interesting things to look at (color always dazzles). 
+![Colored](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.positive quadrants.jpg "Colored")
 
-11. Do you see what I mean? The fella who created the original math hack blog meant serious business and his business will probably have inspired some serious business from me as well creating replicas of this geometric work using a computer/turtles in python - ALL FOR THE LOVE OF ART & MATHS! [TRUE LOVE](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.love.jpg "True Love")
+11. Do you see what I mean? The fella who created the original math hack blog meant serious business and his business will probably have inspired some serious business from me as well creating replicas of this geometric work using a computer/turtles in python - ALL FOR THE LOVE OF ART & MATHS! 
+![TRUE LOVE](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.love.jpg "True Love")
 
-12. Here is a variation of all this work using other materials either than pen/pencil and paper. ![TRIANGLE REPEATED](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.application1.jpg "Triangle Repeated")
+12. Here is a variation of all this work using other materials either than pen/pencil and paper. 
+![TRIANGLE REPEATED](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.application1.jpg "Triangle Repeated")
 
-13. And, another variation using the same medium (art language) and rotating the triangle rather than repeating it. ![SPIN](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.application2.jpg "Spin")
+13. And, another variation using the same medium (art language) and rotating the triangle rather than repeating it. 
+![SPIN](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.application2.jpg "Spin")
 
-14. These are computer generated, I suppose the fella was inspired. I basically duplicated his blog by using his images -- anyhow, if you have not gone there, love this. Just look. ![Computer Generated 01](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.complex.jpg "Computer Generated 01")
+14. These are computer generated, I suppose the fella was inspired. I basically duplicated his blog by using his images -- anyhow, if you have not gone there, love this. Just look. 
+![Computer Generated 01](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.complex.jpg "Computer Generated 01")
 
-15. One more. Just look. I have stolen some fun from doing this ourselves. It should take as much time as it takes using pen/pencil and paper to figure out what your eyes are seeing and to replicate it on a PC. ![Computer Generated 02](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.complex2.jpg "Computer Generated 02"). 
+15. One more. Just look. I have stolen some fun from doing this ourselves. It should take as much time as it takes using pen/pencil and paper to figure out what your eyes are seeing and to replicate it on a PC. 
+![Computer Generated 02](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.complex2.jpg "Computer Generated 02"). 
 
 
 Once you have appreciated all of that, run some of my scripts to see what I was able to reproduce. My starting point was the python challenge on 101Computing \[dot\] net.
