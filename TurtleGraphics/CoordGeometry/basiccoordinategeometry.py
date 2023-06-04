@@ -77,5 +77,5 @@ def basicLines(pen):
   return None
 
 drawAxis(turtle)
-basicLines(turtle)
+#basicLines(turtle)
 window.exitonclick()
