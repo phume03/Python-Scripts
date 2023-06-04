@@ -1,13 +1,17 @@
 import turtle
 import math
 
+print("""Coordinate Geometry: Parabolic Curve""")
+window = turtle.Screen()
+window.title("Parabolic Curve")
+window.setup(width=300, height=300, startx=None, starty=None)
+window.mode('logo')
+
+
 global directions, step_divisions
 directions = ["E","S","W","N"] # offset by 90 from north, N
 step_divisions = 10
-window = turtle.Screen()
-window.title("Basic Lines Function")
-window.setup(width=300, height=300, startx=None, starty=None)
-window.mode('logo')
+
 turtle.hideturtle()
 #window.exitonclick()
 

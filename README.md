@@ -42,6 +42,20 @@ Below are picture instructions on the construction of parabolic curves, I hope y
  
 ![Step 04](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps04.jpg "Step 4")
 
+In python code this might look like:
+
+````
+for i in range(0,11):
+    xFrom = 0
+    yFrom = (10-i) * 20
+    xTo = i * 20
+    yTo = 0
+    myPen.penup()
+    myPen.goto(xFrom,yFrom)
+    myPen.pendown()
+    myPen.goto(xTo,yTo)
+````
+
 5. For now, appreciate what you have done in these first few steps. Then think about how it would look with a bigger maximum value on the x and y axis, a smaller step-size, or both a bigger cartesian graph and smaller step sizes. Try it, and see if any of your attemps look like the picture in this step. 
 
 ![Step 05](./TurtleGraphics/CoordGeometry/create-parabolic-curves-using-straight-lines.pencil-steps05.jpg "Step 5")
