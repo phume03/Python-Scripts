@@ -1,7 +1,50 @@
 # PYTHON SCRIPTS #
 -----
 
-## Contents ##
+## Use Instructions ##
+The script requires python2.X and has not been upgraded for use on later versions of python. These are linux/unix install instructions.
+
+### Python 2.x (required for most scripts) ###
+
+    sudo apt-get install python2.x
+
+*Note:* that pip3 will require Python 3.4 and above.
+
+### Python 3.5 ###
+    sudo apt-get update
+
+    sudo apt-get install python3.5 python3.5-dev python3.5-doc python3.5-examples python3.5-venv
+
+*Note:* python3.5 is required by some packages.
+
+### Python Dependencies e.g PIP (required to install and run other packages) ###
+    sudo apt-get install python3-pip python3-wheel python-pil
+
+### Python Packages: XLRD, XWLT ###
+    sudo pip3 install --upgrade pip
+
+Confirm that the right version of pip has been installed, and it is attached or pointing to the python3.5 (or later) interpreter and not any other version of python, by running the following command:
+
+    sudo pip3 -V 
+
+This matters because some packages will not run on a older versions of pip.
+
+    sudo pip3 install xlrd xlwt 
+
+OR
+
+    sudo python3.5 -m pip install xlrd xlwt 
+
+Remember to check the project dependencies. Scripts with missing dependencies will break, so pay attention to the log message, and resolve it accordingly.
+
+----
+
+You may wish to use other python tools to perform some of the operations completed by my scripts. Feel free to do further research on python and download, install, and employ the necessary tools. You may find this more rewarding than doing things exactly as I have.
+
+----
+
+## SCRIPTS/MODULES ##
+
 *die roll - simple die roll script
 
 *rice krispies - simulation of cereal boxes and collecting a secret prize
@@ -114,7 +157,11 @@ A simple analogue clock using turtle graphics logic.
 
 
 
-#### Miscellenous Turtle Scripts #### 
+#### Miscellenous #### 
+
+##### Goal Line Technology #####
+
+An implementation of the goal line technology used in soccer, according to [FIFA](https://www.fifa.com/technical/football-technology/football-technologies-and-innovations-at-the-fifa-world-cup-2022/goal-line-technology) as of the world-cup of 2014 in Brazil (won by Germany). Goal-line technology is a technical means of instantly determining whether "**the whole of the ball** has crossed the goal-line". The technology must provide a clear indicator as to whether a ball has **fully crossed** the goal line. This helps referees to make a final decision.
 
 
 
@@ -139,67 +186,79 @@ earth = turtle.Screen()
 
 Now your turtle can run around and "paint the world" as you see fit - moving in straight lines, squiggly lines, curvy lines, etc to create a world that suites your imagination.
 
-Methods Specific to Screen
---------------------------
-bye()
-exitonclick()
-setup()
-title()
+| Screen Methods | |
+|----------------|-|
+| Screen() | creates a new turtle world/canvas. |
+| setup() | allows you to set some defaults for the world. Some common variables are; width, height, startx, starty. All are integer values |
+| title() | allows you to give a title to the window object that will be displayed. Takes a string parameter |
+| bye() | |
+| exitonclick() | sets a window event to close the window object when a user clicks in the view area. |
+| mode() | |
+| window_height() | |
+| window_width() | |
+| bgcolor() | |
+| bgpic() | |
+| clear() or clearscreen() | |
+| reset() or resetscreen() | |
+| setworldcoordinates() | |
 
-Window Control
---------------
-bgcolor()
-bgpic()
-clear() | clearscreen()
-reset() | resetscreen()
-screensize()
-setworldcoordinates()
+| Screen Events | |
+|---------------|-|
+| listen() | |
+| onkey() | |
+| onclick() or onscreenclick() | |
+| ontimer() | |
 
-Using Screen Events
--------------------
-listen()
-onkey()
-onclick() | onscreenclick()
-ontimer()
+| Animation Control | |
+|-------------------|-|
+| delay() | |
+| tracer() | |
+| update() | |
 
-Settings and Special Methods
-----------------------------
-mode()
-colormode()
-pencolor(r,g,b)
-getcanvas()
-getshapes()
-register_shapes()
-turtles()
-window_height()
-window_width()
-
-Animation Control
------------------
-delay()
-tracer()
-update()
 
 ###### Turtle (Pen) ######
 
-Move and Draw
--------------
-forward() | fd()
-backward() | bk() | back()
-right() | rt()
-left() | lt()
-goto() | setpos() | setposition()
-setx()
-sety()
-setheading() | seth()
-home()
-circle()
-dot()
-stamp()
-clearstamp()
-clearstamps()
-undo()
-speed()
+| Turtle Methods | |
+|----------------|-|
+| Turtle() | creates a new turtle or pen. More than one can be created in a world. |
+| color() | |
+| pencolor() | |
+| fillcolor() | |
+| showturtle() or st() | |
+| hideturtle() or ht() | |
+| isvisible() | |
+
+| Draw | |
+|------|-|
+| pendown() or pd() or down() | |
+| penup() or pu() or up() | |
+| pensize() or width() | |
+| pen() | |
+| isdown() | |
+| forward() or fd() | |
+| backward() or bk() or back() | |
+| right() or rt() | |
+| left() or lt() | |
+| goto() or setpos() or setposition() | |
+| setx() | |
+| sety() | |
+| setheading() or seth() | |
+| home() | |
+| circle() | |
+| dot() | |
+| stamp() | |
+| clearstamp() | |
+| clearstamps() | |
+| undo() | |
+| speed() | |
+| write() | |
+
+| Events | |
+|--------|-|
+| onclick() | |
+| onrelease() | |
+| ondrag() | |
+| mainloop() or done() | |
 
 Tell Turtle's State
 -------------------
@@ -215,37 +274,11 @@ Setting and Measurement
 degrees()
 radians()
 
-Pen Control, Drawing State
---------------------------
-pendown() | pd() | down()
-penup() | pu() | up()
-pensize() | width()
-pen()
-isdown()
-
-Color Control
--------------
-color()
-pencolor()
-fillcolor()
-
 Filling
 -------
 fill()
 begin_fill()
 end_fill()
-
-More drawing control
---------------------
-reset()
-clear()
-write()
-
-Turtle State Visibility
------------------------
-showturtle() | st()
-hideturtle() | ht()
-isvisible()
 
 Appearance
 ----------
@@ -255,13 +288,6 @@ shapesize() | turtlesize()
 settiltangle()
 tiltangle()
 tilt()
-
-Using Events
-------------
-onclick()
-onrelease()
-ondrag()
-mainloop() | done()
 
 Special Turtle Methods
 ----------------------
@@ -277,6 +303,7 @@ tracer()
 window_width()
 window_height()
 
+----
 
 ## Useful Notes ##
 [Official Python Documentation] (https://www.python.org/doc/), here you will find useful resources for using python, including an introduction to OOP python.
@@ -288,42 +315,4 @@ window_height()
 Some of the dependent modules have been provided in the directory *'/dependencies'*. However, I suggest that you follow the **python package index** above to find the documentation for the modules, and updated versions of the modules. The *'test files'* provided were randomly generated, please do not expect them to be accurate e.g. if Jane is listed as a male.  Generate your own *'test files'* or simply use the file you actually need to edit.
 
 
-## Use Instructions
-The script requires python2.X and has not been upgraded for use on later versions of python. These are linux/unix install instructions.
 
-### Python 2.x (required for most scripts)
-
-    sudo apt-get install python2.x
-
-*Note:* that pip3 will require Python 3.4 and above.
-
-### Python 3.5
-    sudo apt-get update
-
-    sudo apt-get install python3.5 python3.5-dev python3.5-doc python3.5-examples python3.5-venv
-
-*Note:* python3.5 is required by some packages.
-
-### Python Dependencies e.g PIP (required to install and run other packages)
-    sudo apt-get install python3-pip python3-wheel python-pil
-
-### Python Packages: XLRD, XWLT
-    sudo pip3 install --upgrade pip
-
-Confirm that the right version of pip has been installed, and it is attached or pointing to the python3.5 (or later) interpreter and not any other version of python, by running the following command:
-
-    sudo pip3 -V 
-
-This matters because some packages will not run on a older versions of pip.
-
-    sudo pip3 install xlrd xlwt 
-
-OR
-
-    sudo python3.5 -m pip install xlrd xlwt 
-
-Remember to check the project dependencies. Scripts with missing dependencies will break, so pay attention to the log message, and resolve it accordingly.
-
-----
-
-You may wish to use other python tools to perform some of the operations completed by my scripts. Feel free to do further research on python and download, install, and employ the necessary tools. You may find this more rewarding than doing things exactly as I have.
