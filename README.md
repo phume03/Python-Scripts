@@ -20,7 +20,7 @@
 
 #### Coordinate Geometry ####
 
-###### Manual Construction: Parabolic Curve ######
+###### Parabolic Curve ######
 
 Some guy blogged it well [here](https://mathcraft.wonderhowto.com/how-to/create-parabolic-curves-using-straight-lines-0131301/). It skips the complex explanation from my highschool mathematics classes -- taught by a Mr. Richard Alexanderand much enjoyed. I will say this, when it comes to the particular bit on coordinate geometry for which I created a script, I missed the lesson and only recall a piece of artwork pop-up in the classroom block by an IB mathematics student. This may be the same student who went on to do outstanding work in AIDs research abroad, she is Swati. I cannot recall now - he whole class was one of geniuses. Anyway, I will share the pictures for you all to appreciate the basic process when done on pen and paper. It all requires a little bit more thought and time to do on a computer (infact, it requires time to do on paper that one might suspect a student of mathematics at any level should not have... but alas, art has stolen many hearts and the most successful artists stole a moment from some high level mathematics/physics concept to really SHOW the world what it is they were learning and that's love).
 
@@ -106,7 +106,17 @@ Once you have appreciated all of that, run some of my scripts to see what I was 
 
 
 
+#### Date Time ####
+
+##### Analogue Clock #####
+
+A simple analogue clock using turtle graphics logic.
+
+
+
 #### Miscellenous Turtle Scripts #### 
+
+
 
 #### Turtle Cheat Sheet ####
 
