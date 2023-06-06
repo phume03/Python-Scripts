@@ -2,7 +2,7 @@
 # @author: Phumelela Mdluli
 # @date: 05 June 2023
 # @name: Parabolic Curve
-# @description: this is an improvement on my first attempt to create a program that produces parabolic curve artwork.
+# @description: parabolic curve artwork.
 # @python version: 3.8
 import turtle
 
